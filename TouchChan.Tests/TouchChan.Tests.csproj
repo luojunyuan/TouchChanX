@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <ApplicationManifest>..\TouchChan\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="Switch.System.Windows.Input.Stylus.EnablePointerSupport" Value="true" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.371" PrivateAssets="all" />
+    <ProjectReference Include="..\TouchChan\TouchChan.csproj" Aliases="product" />
+    <ProjectReference Include="..\TouchChan.Input\TouchChan.Input.csproj" Aliases="product" />
+  </ItemGroup>
+</Project>

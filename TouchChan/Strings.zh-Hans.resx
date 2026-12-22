@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DisplayName" xml:space="preserve">
+    <value>触控酱</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>开启</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="MainNavAbout" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="AboutSummary" xml:space="preserve">
+    <value>开源项目、反馈和许可</value>
+  </data>
+  <data name="BackToSettings" xml:space="preserve">
+    <value>返回设置</value>
+  </data>
+  <data name="HomeAddGame" xml:space="preserve">
+    <value>添加游戏</value>
+  </data>
+  <data name="HomeDropHint" xml:space="preserve">
+    <value>拖入 .exe 或 .lnk 添加游戏</value>
+  </data>
+  <data name="HomeRename" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="HomeRemove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="HomeLaunchFailedTitle" xml:space="preserve">
+    <value>启动失败</value>
+  </data>
+  <data name="HomeDisplayNameHeader" xml:space="preserve">
+    <value>显示名称</value>
+  </data>
+  <data name="HomeRenameTitle" xml:space="preserve">
+    <value>重命名游戏</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>用小白点和触控手势操作 Windows 游戏。</value>
+  </data>
+  <data name="AboutOpenSourceHeader" xml:space="preserve">
+    <value>TouchChanX 开源项目</value>
+  </data>
+  <data name="AboutOpenSourceDescription" xml:space="preserve">
+    <value>在 GitHub 上查看源码、反馈问题或提出建议。</value>
+  </data>
+  <data name="AboutQqHeader" xml:space="preserve">
+    <value>QQ 交流群</value>
+  </data>
+  <data name="AboutQqDescription" xml:space="preserve">
+    <value>向开发者吐槽问题、分享想法，围观新功能。</value>
+  </data>
+  <data name="QqGroupNumber" xml:space="preserve">
+    <value>942698378</value>
+  </data>
+  <data name="AboutLicenseNotice" xml:space="preserve">
+    <value>触控酱遵循 MIT 开源许可。</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="LegacyDot" xml:space="preserve">
+    <value>旧样式小圆点</value>
+  </data>
+  <data name="LegacyDotHint" xml:space="preserve">
+    <value>开启后使用圆角方形。更改立即生效并自动保存。</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="LauncherPathHeader" xml:space="preserve">
+    <value>启动程序</value>
+  </data>
+  <data name="LauncherPathPlaceholder" xml:space="preserve">
+    <value>请选择启动程序</value>
+  </data>
+  <data name="LauncherArgumentsHeader" xml:space="preserve">
+    <value>启动参数</value>
+  </data>
+  <data name="InsertGamePath" xml:space="preserve">
+    <value>插入游戏路径</value>
+  </data>
+  <data name="CommandPreviewHeader" xml:space="preserve">
+    <value>实际执行的命令</value>
+  </data>
+  <data name="TestLaunch" xml:space="preserve">
+    <value>测试启动…</value>
+  </data>
+  <data name="LauncherPathInvalid" xml:space="preserve">
+    <value>启动程序无效，请选择存在的 .exe 文件。</value>
+  </data>
+  <data name="LauncherArgumentsHint" xml:space="preserve">
+    <value>{GamePath} 会替换为游戏主程序的完整路径。</value>
+  </data>
+  <data name="LauncherArgumentsInvalid" xml:space="preserve">
+    <value>启动参数无效，必须包含未加引号的 {GamePath}。</value>
+  </data>
+  <data name="TestLauncherTitle" xml:space="preserve">
+    <value>测试启动器</value>
+  </data>
+  <data name="ExternalDialogStartTest" xml:space="preserve">
+    <value>启动测试</value>
+  </data>
+  <data name="ExternalDialogExistingGames" xml:space="preserve">
+    <value>游戏库</value>
+  </data>
+  <data name="ExternalDialogSelectOther" xml:space="preserve">
+    <value>选择其他游戏…</value>
+  </data>
+  <data name="ExternalDialogPathHeader" xml:space="preserve">
+    <value>测试游戏路径</value>
+  </data>
+  <data name="ExternalDialogPathPlaceholder" xml:space="preserve">
+    <value>请选择游戏主程序</value>
+  </data>
+  <data name="LinkFailed" xml:space="preserve">
+    <value>无法打开链接。</value>
+  </data>
+  <data name="ClipboardFailed" xml:space="preserve">
+    <value>无法访问剪贴板。</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>无法保存本地设置。</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>游戏库</value>
+  </data>
+  <data name="HomeLaunch" xml:space="preserve">
+    <value>启动游戏</value>
+  </data>
+  <data name="HomeDragCaption" xml:space="preserve">
+    <value>松开即可添加游戏</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>游戏工具</value>
+  </data>
+  <data name="ToolsHint" xml:space="preserve">
+    <value>所有游戏共用。轻触和手势仅在前台游戏的内容区域生效。</value>
+  </data>
+  <data name="Tap" xml:space="preserve">
+    <value>轻触点击</value>
+  </data>
+  <data name="TapHint" xml:space="preserve">
+    <value>轻触游戏区域时模拟鼠标点击</value>
+  </data>
+  <data name="Gestures" xml:space="preserve">
+    <value>触控手势</value>
+  </data>
+  <data name="GesturesHint" xml:space="preserve">
+    <value>双指右键，三指空格，双指上下滑动滚屏</value>
+  </data>
+  <data name="Battery" xml:space="preserve">
+    <value>电量浮窗</value>
+  </data>
+  <data name="BatteryHint" xml:space="preserve">
+    <value>右上角显示续航和功耗，无需启动游戏</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>使用电池</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>正在充电</value>
+  </data>
+  <data name="BatteryPlugged" xml:space="preserve">
+    <value>已接通电源</value>
+  </data>
+  <data name="BatteryUnknown" xml:space="preserve">
+    <value>无法读取电池状态</value>
+  </data>
+  <data name="BatteryTimeLeft" xml:space="preserve">
+    <value>剩余时间</value>
+  </data>
+  <data name="BatteryPowerDraw" xml:space="preserve">
+    <value>平均功耗</value>
+  </data>
+  <data name="BatteryCapacity" xml:space="preserve">
+    <value>剩余容量</value>
+  </data>
+  <data name="BatteryChargeRate" xml:space="preserve">
+    <value>充电功率</value>
+  </data>
+  <data name="BatteryTimeHours" xml:space="preserve">
+    <value>{0} 小时 {1} 分</value>
+  </data>
+  <data name="BatteryTimeMinutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="BatteryTimeToFull" xml:space="preserve">
+    <value>距离充满</value>
+  </data>
+  <data name="NoBattery" xml:space="preserve">
+    <value>未检测到电池</value>
+  </data>
+  <data name="Manage" xml:space="preserve">
+    <value>管理游戏</value>
+  </data>
+  <data name="AttachGame" xml:space="preserve">
+    <value>附加游戏</value>
+  </data>
+  <data name="ReturnGame" xml:space="preserve">
+    <value>返回游戏</value>
+  </data>
+  <data name="Starting" xml:space="preserve">
+    <value>启动中…</value>
+  </data>
+  <data name="LastPlayed" xml:space="preserve">
+    <value>上次运行 {0:d}</value>
+  </data>
+  <data name="NeverPlayed" xml:space="preserve">
+    <value>尚未运行</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>运行中</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>启动选项</value>
+  </data>
+  <data name="NextLaunch" xml:space="preserve">
+    <value>下次启动时生效</value>
+  </data>
+  <data name="Direct" xml:space="preserve">
+    <value>直接启动</value>
+  </data>
+  <data name="EditLauncher" xml:space="preserve">
+    <value>启动器设置…</value>
+  </data>
+  <data name="DpiOption" xml:space="preserve">
+    <value>高 DPI 兼容模式</value>
+  </data>
+  <data name="DpiHint" xml:space="preserve">
+    <value>让游戏自行处理 DPI 缩放，显示异常时可取消勾选。</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>返回游戏库</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>高级选项</value>
+  </data>
+  <data name="SharedLauncher" xml:space="preserve">
+    <value>每款游戏可单独选择是否使用此启动器。有效的更改会自动保存。</value>
+  </data>
+  <data name="ConfigureForGame" xml:space="preserve">
+    <value>修改后将为「{0}」启用此启动器。路径和参数自动保存，所有使用它的游戏共用。</value>
+  </data>
+  <data name="LauncherHeader" xml:space="preserve">
+    <value>第三方启动器</value>
+  </data>
+  <data name="LauncherInvalid" xml:space="preserve">
+    <value>请检查启动程序和启动参数。</value>
+  </data>
+  <data name="GameArgumentHint" xml:space="preserve">
+    <value>请传入一个有效的游戏程序（.exe）或快捷方式（.lnk）路径。</value>
+  </data>
+  <data name="MissingGame" xml:space="preserve">
+    <value>找不到游戏程序，请重新添加游戏。</value>
+  </data>
+  <data name="NoGameWindow" xml:space="preserve">
+    <value>未找到游戏窗口，请检查主程序和启动选项。</value>
+  </data>
+  <data name="ExternalDialogWarning" xml:space="preserve">
+    <value>测试会使用当前配置实际启动所选游戏。</value>
+  </data>
+  <data name="MenuDevice" xml:space="preserve">
+    <value>设备</value>
+  </data>
+  <data name="MenuGame" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="MenuBack" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="MenuVolumeUp" xml:space="preserve">
+    <value>调高音量</value>
+  </data>
+  <data name="MenuVolumeDown" xml:space="preserve">
+    <value>调低音量</value>
+  </data>
+  <data name="MenuScreen" xml:space="preserve">
+    <value>截图</value>
+  </data>
+  <data name="MenuDesk" xml:space="preserve">
+    <value>桌面</value>
+  </data>
+  <data name="MenuTasks" xml:space="preserve">
+    <value>任务视图</value>
+  </data>
+  <data name="MenuQuick" xml:space="preserve">
+    <value>快速设置</value>
+  </data>
+  <data name="MenuPad" xml:space="preserve">
+    <value>触摸板</value>
+  </data>
+  <data name="MenuFull" xml:space="preserve">
+    <value>全屏</value>
+  </data>
+  <data name="MenuMove" xml:space="preserve">
+    <value>移动</value>
+  </data>
+  <data name="MenuStretch" xml:space="preserve">
+    <value>拉伸</value>
+  </data>
+  <data name="MenuClose" xml:space="preserve">
+    <value>关闭游戏</value>
+  </data>
+  <data name="MenuDim" xml:space="preserve">
+    <value>调暗</value>
+  </data>
+  <data name="MenuBright" xml:space="preserve">
+    <value>恢复亮度</value>
+  </data>
+  <data name="MenuLock" xml:space="preserve">
+    <value>锁定</value>
+  </data>
+  <data name="Freeze" xml:space="preserve">
+    <value>冻结</value>
+  </data>
+  <data name="MenuUnlock" xml:space="preserve">
+    <value>解锁</value>
+  </data>
+  <data name="FreezeError" xml:space="preserve">
+    <value>无法冻结游戏。</value>
+  </data>
+  <data name="MenuUp" xml:space="preserve">
+    <value>向上</value>
+  </data>
+  <data name="MenuDown" xml:space="preserve">
+    <value>向下</value>
+  </data>
+  <data name="MenuLeft" xml:space="preserve">
+    <value>向左</value>
+  </data>
+  <data name="MenuRight" xml:space="preserve">
+    <value>向右</value>
+  </data>
+  <data name="RightClick" xml:space="preserve">
+    <value>右键</value>
+  </data>
+  <data name="SpaceKey" xml:space="preserve">
+    <value>空格</value>
+  </data>
+  <data name="ScrollUp" xml:space="preserve">
+    <value>向上滚动</value>
+  </data>
+  <data name="ScrollDown" xml:space="preserve">
+    <value>向下滚动</value>
+  </data>
+  <data name="InputError" xml:space="preserve">
+    <value>无法启用触控输入。</value>
+  </data>
+  <data name="ChooseLauncher" xml:space="preserve">
+    <value>选择第三方启动器…</value>
+  </data>
+</root>

@@ -1,10 +1,9 @@
 <Project>
   <PropertyGroup>
-    <ImplicitUsings>true</ImplicitUsings>
+    <TargetFramework>net11.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
-    <WarningsAsErrors>$(WarningsAsErrors);CsWinRT1028;CsWinRT1030</WarningsAsErrors>
-    <!-- 这个会引入 Microsoft.NET.ILLink.Tasks 依赖 -->
-    <IsAotCompatible>true</IsAotCompatible>
-    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Features>runtime-async=on</Features>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
   </PropertyGroup>
 </Project>

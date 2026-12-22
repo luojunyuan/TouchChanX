@@ -1,0 +1,24 @@
+// Window basic
+DefWindowProc
+RegisterClassEx
+CreateWindowEx
+ShowWindow
+DestroyWindow
+
+// Window screen position
+GetMonitorInfo
+
+// Dpi
+MonitorFromWindow
+GetDpiForMonitor
+
+// Interop between System.Drawing.Common and GDI+
+GetDC
+ReleaseDC
+DeleteDC
+
+// Layered Window & Alpha Blending
+CreateCompatibleDC
+SelectObject
+UpdateLayeredWindow
+AC_SRC_*

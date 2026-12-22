@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Images\TouchChan.ico</ApplicationIcon>
+    <AvaronRoot Condition="'$(AvaronRoot)' == ''">$(MSBuildThisFileDirectory)..\..\..\Avaron</AvaronRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="Switch.System.Windows.Input.Stylus.EnablePointerSupport" Value="true" />
+    <RuntimeHostConfigurationOption Include="Switch.System.Windows.Media.EnableHardwareAccelerationInRdp" Value="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.ResxSourceGenerator" Version="5.0.0-1.25277.114" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.371" PrivateAssets="all" />
+    <PackageReference Include="R3" Version="1.3.1" />
+    <PackageReference Include="WindowsShortcutFactory" Version="1.2.0" />
+    <ProjectReference Include="$(AvaronRoot)\src\Avaron.UI.Xaml.Controls.TitleBar\Avaron.UI.Xaml.Controls.TitleBar.csproj" />
+    <ProjectReference Include="$(AvaronRoot)\src\Avaron.UI.Xaml.Controls.SettinngsControls\Avaron.UI.Xaml.Controls.SettinngsControls.csproj" />
+    <ProjectReference Include="$(AvaronRoot)\src\Avaron.UI.Xaml.Controls.ContentDialog\Avaron.UI.Xaml.Controls.ContentDialog.csproj" />
+    <ProjectReference Include="$(AvaronRoot)\src\Avaron.UI.Scrolling\Avaron.UI.Scrolling.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\StoreLogo.png" />
+    <EmbeddedResource Update="Strings.resx" GenerateSource="true" Public="true" />
+    <ProjectReference Include="..\TouchChan.Input\TouchChan.Input.csproj" />
+    <ProjectReference Include="..\TouchChan.Splash\TouchChan.Splash.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TouchChan.Tests" />
+  </ItemGroup>
+</Project>

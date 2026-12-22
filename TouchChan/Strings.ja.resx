@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DisplayName" xml:space="preserve">
+    <value>タッチちゃん</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>参照…</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="MainNavAbout" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="AboutSummary" xml:space="preserve">
+    <value>ソースコード、フィードバック、ライセンス</value>
+  </data>
+  <data name="BackToSettings" xml:space="preserve">
+    <value>設定に戻る</value>
+  </data>
+  <data name="HomeAddGame" xml:space="preserve">
+    <value>ゲームを追加</value>
+  </data>
+  <data name="HomeDropHint" xml:space="preserve">
+    <value>.exe または .lnk をドロップしてゲームを追加</value>
+  </data>
+  <data name="HomeRename" xml:space="preserve">
+    <value>名前を変更</value>
+  </data>
+  <data name="HomeRemove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="HomeLaunchFailedTitle" xml:space="preserve">
+    <value>起動に失敗しました</value>
+  </data>
+  <data name="HomeDisplayNameHeader" xml:space="preserve">
+    <value>表示名</value>
+  </data>
+  <data name="HomeRenameTitle" xml:space="preserve">
+    <value>ゲーム名を変更</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>フローティングメニューとタッチジェスチャで Windows ゲームを操作できます。</value>
+  </data>
+  <data name="AboutOpenSourceHeader" xml:space="preserve">
+    <value>TouchChanX の GitHub ページ</value>
+  </data>
+  <data name="AboutOpenSourceDescription" xml:space="preserve">
+    <value>ソースコードの閲覧、不具合の報告、機能の提案ができます。</value>
+  </data>
+  <data name="AboutQqHeader" xml:space="preserve">
+    <value>QQ グループ</value>
+  </data>
+  <data name="AboutQqDescription" xml:space="preserve">
+    <value>開発者へのフィードバックやアイデアの共有、新機能の議論に参加できます。</value>
+  </data>
+  <data name="QqGroupNumber" xml:space="preserve">
+    <value>942698378</value>
+  </data>
+  <data name="AboutLicenseNotice" xml:space="preserve">
+    <value>タッチちゃんは MIT ライセンスで提供されます。</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="LegacyDot" xml:space="preserve">
+    <value>従来のフローティングボタン</value>
+  </data>
+  <data name="LegacyDotHint" xml:space="preserve">
+    <value>オンにすると角丸の四角形になります。変更はすぐに反映され、自動保存されます。</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="LauncherPathHeader" xml:space="preserve">
+    <value>起動プログラム</value>
+  </data>
+  <data name="LauncherPathPlaceholder" xml:space="preserve">
+    <value>起動プログラムを選択してください</value>
+  </data>
+  <data name="LauncherArgumentsHeader" xml:space="preserve">
+    <value>起動引数</value>
+  </data>
+  <data name="InsertGamePath" xml:space="preserve">
+    <value>ゲームパスを挿入</value>
+  </data>
+  <data name="CommandPreviewHeader" xml:space="preserve">
+    <value>実行されるコマンド</value>
+  </data>
+  <data name="TestLaunch" xml:space="preserve">
+    <value>起動をテスト…</value>
+  </data>
+  <data name="LauncherPathInvalid" xml:space="preserve">
+    <value>起動プログラムが無効です。存在する .exe ファイルを選択してください。</value>
+  </data>
+  <data name="LauncherArgumentsHint" xml:space="preserve">
+    <value>{GamePath} はゲーム本体の完全なパスに置き換えられます。</value>
+  </data>
+  <data name="LauncherArgumentsInvalid" xml:space="preserve">
+    <value>起動引数が無効です。引用符で囲まれていない {GamePath} を含めてください。</value>
+  </data>
+  <data name="TestLauncherTitle" xml:space="preserve">
+    <value>テストランチャー</value>
+  </data>
+  <data name="ExternalDialogStartTest" xml:space="preserve">
+    <value>テスト起動</value>
+  </data>
+  <data name="ExternalDialogExistingGames" xml:space="preserve">
+    <value>ゲームライブラリ</value>
+  </data>
+  <data name="ExternalDialogSelectOther" xml:space="preserve">
+    <value>別のゲームを選択…</value>
+  </data>
+  <data name="ExternalDialogPathHeader" xml:space="preserve">
+    <value>テストするゲームのパス</value>
+  </data>
+  <data name="ExternalDialogPathPlaceholder" xml:space="preserve">
+    <value>ゲーム本体を選択してください</value>
+  </data>
+  <data name="LinkFailed" xml:space="preserve">
+    <value>リンクを開けませんでした。</value>
+  </data>
+  <data name="ClipboardFailed" xml:space="preserve">
+    <value>クリップボードにアクセスできません。</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>設定を保存できませんでした。</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>ゲームライブラリ</value>
+  </data>
+  <data name="HomeLaunch" xml:space="preserve">
+    <value>起動</value>
+  </data>
+  <data name="HomeDragCaption" xml:space="preserve">
+    <value>ドロップしてゲームを追加</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>ゲームツール</value>
+  </data>
+  <data name="ToolsHint" xml:space="preserve">
+    <value>全ゲーム共通の設定です。タップとジェスチャーは手前のゲームの表示領域でのみ有効です。</value>
+  </data>
+  <data name="Tap" xml:space="preserve">
+    <value>タップでクリック</value>
+  </data>
+  <data name="TapHint" xml:space="preserve">
+    <value>ゲーム内のタップをマウスクリックに変換</value>
+  </data>
+  <data name="Gestures" xml:space="preserve">
+    <value>タッチジェスチャ</value>
+  </data>
+  <data name="GesturesHint" xml:space="preserve">
+    <value>2 本指タップで右クリック、3 本指でスペース、2 本指スワイプでスクロール</value>
+  </data>
+  <data name="Battery" xml:space="preserve">
+    <value>バッテリー表示</value>
+  </data>
+  <data name="BatteryHint" xml:space="preserve">
+    <value>ゲームの起動前から画面右上に残り時間と消費電力を表示</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>バッテリー使用中</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>充電中</value>
+  </data>
+  <data name="BatteryPlugged" xml:space="preserve">
+    <value>電源に接続</value>
+  </data>
+  <data name="BatteryUnknown" xml:space="preserve">
+    <value>バッテリー情報を取得できません</value>
+  </data>
+  <data name="BatteryTimeLeft" xml:space="preserve">
+    <value>残り時間</value>
+  </data>
+  <data name="BatteryPowerDraw" xml:space="preserve">
+    <value>平均消費電力</value>
+  </data>
+  <data name="BatteryCapacity" xml:space="preserve">
+    <value>残容量</value>
+  </data>
+  <data name="BatteryChargeRate" xml:space="preserve">
+    <value>充電電力</value>
+  </data>
+  <data name="BatteryTimeHours" xml:space="preserve">
+    <value>{0} 時間 {1} 分</value>
+  </data>
+  <data name="BatteryTimeMinutes" xml:space="preserve">
+    <value>{0} 分</value>
+  </data>
+  <data name="BatteryTimeToFull" xml:space="preserve">
+    <value>充電完了まで</value>
+  </data>
+  <data name="NoBattery" xml:space="preserve">
+    <value>バッテリーを検出できません</value>
+  </data>
+  <data name="Manage" xml:space="preserve">
+    <value>ゲームを管理</value>
+  </data>
+  <data name="AttachGame" xml:space="preserve">
+    <value>ゲームに接続</value>
+  </data>
+  <data name="ReturnGame" xml:space="preserve">
+    <value>ゲームに戻る</value>
+  </data>
+  <data name="Starting" xml:space="preserve">
+    <value>起動中…</value>
+  </data>
+  <data name="LastPlayed" xml:space="preserve">
+    <value>前回のプレイ {0:d}</value>
+  </data>
+  <data name="NeverPlayed" xml:space="preserve">
+    <value>未プレイ</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>実行中</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>起動オプション</value>
+  </data>
+  <data name="NextLaunch" xml:space="preserve">
+    <value>次回の起動時に適用</value>
+  </data>
+  <data name="Direct" xml:space="preserve">
+    <value>直接起動</value>
+  </data>
+  <data name="EditLauncher" xml:space="preserve">
+    <value>ランチャーの設定…</value>
+  </data>
+  <data name="DpiOption" xml:space="preserve">
+    <value>高 DPI 互換モード</value>
+  </data>
+  <data name="DpiHint" xml:space="preserve">
+    <value>ゲーム側で DPI スケーリングを処理します</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>ライブラリに戻る</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>詳細オプション</value>
+  </data>
+  <data name="SharedLauncher" xml:space="preserve">
+    <value>ゲームごとにこのランチャーを使うか選べます。有効な変更は自動で保存されます。</value>
+  </data>
+  <data name="ConfigureForGame" xml:space="preserve">
+    <value>変更すると「{0}」でこのランチャーが有効になります。パスと引数は自動保存され、使用するゲーム間で共有されます。</value>
+  </data>
+  <data name="LauncherHeader" xml:space="preserve">
+    <value>外部ランチャー</value>
+  </data>
+  <data name="LauncherInvalid" xml:space="preserve">
+    <value>ランチャーのパスと引数を確認してください。</value>
+  </data>
+  <data name="GameArgumentHint" xml:space="preserve">
+    <value>ゲームの実行ファイル（.exe）またはショートカット（.lnk）のパスを指定してください。</value>
+  </data>
+  <data name="MissingGame" xml:space="preserve">
+    <value>ゲームファイルが見つかりません。再度追加してください。</value>
+  </data>
+  <data name="NoGameWindow" xml:space="preserve">
+    <value>ゲームウィンドウが見つかりません。起動オプションを確認してください。</value>
+  </data>
+  <data name="ExternalDialogWarning" xml:space="preserve">
+    <value>現在の設定で選択したゲームを起動します。</value>
+  </data>
+  <data name="MenuDevice" xml:space="preserve">
+    <value>デバイス</value>
+  </data>
+  <data name="MenuGame" xml:space="preserve">
+    <value>ゲーム</value>
+  </data>
+  <data name="MenuBack" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="MenuVolumeUp" xml:space="preserve">
+    <value>音量を上げる</value>
+  </data>
+  <data name="MenuVolumeDown" xml:space="preserve">
+    <value>音量を下げる</value>
+  </data>
+  <data name="MenuScreen" xml:space="preserve">
+    <value>スクリーンショット</value>
+  </data>
+  <data name="MenuDesk" xml:space="preserve">
+    <value>デスクトップ</value>
+  </data>
+  <data name="MenuTasks" xml:space="preserve">
+    <value>タスクビュー</value>
+  </data>
+  <data name="MenuQuick" xml:space="preserve">
+    <value>クイック設定</value>
+  </data>
+  <data name="MenuPad" xml:space="preserve">
+    <value>タッチパッド</value>
+  </data>
+  <data name="MenuFull" xml:space="preserve">
+    <value>全画面</value>
+  </data>
+  <data name="MenuMove" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="MenuStretch" xml:space="preserve">
+    <value>画面に合わせる</value>
+  </data>
+  <data name="MenuClose" xml:space="preserve">
+    <value>ゲームを閉じる</value>
+  </data>
+  <data name="MenuDim" xml:space="preserve">
+    <value>暗くする</value>
+  </data>
+  <data name="MenuBright" xml:space="preserve">
+    <value>明るさを戻す</value>
+  </data>
+  <data name="MenuLock" xml:space="preserve">
+    <value>ロック</value>
+  </data>
+  <data name="Freeze" xml:space="preserve">
+    <value>フリーズ</value>
+  </data>
+  <data name="MenuUnlock" xml:space="preserve">
+    <value>解除</value>
+  </data>
+  <data name="FreezeError" xml:space="preserve">
+    <value>ゲームを一時停止できません。</value>
+  </data>
+  <data name="MenuUp" xml:space="preserve">
+    <value>上</value>
+  </data>
+  <data name="MenuDown" xml:space="preserve">
+    <value>下</value>
+  </data>
+  <data name="MenuLeft" xml:space="preserve">
+    <value>左</value>
+  </data>
+  <data name="MenuRight" xml:space="preserve">
+    <value>右</value>
+  </data>
+  <data name="RightClick" xml:space="preserve">
+    <value>右クリック</value>
+  </data>
+  <data name="SpaceKey" xml:space="preserve">
+    <value>スペース</value>
+  </data>
+  <data name="ScrollUp" xml:space="preserve">
+    <value>上にスクロール</value>
+  </data>
+  <data name="ScrollDown" xml:space="preserve">
+    <value>下にスクロール</value>
+  </data>
+  <data name="InputError" xml:space="preserve">
+    <value>タッチ入力を有効にできません。</value>
+  </data>
+  <data name="ChooseLauncher" xml:space="preserve">
+    <value>外部ランチャーを選択…</value>
+  </data>
+</root>

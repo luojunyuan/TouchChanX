@@ -1,0 +1,44 @@
+<ui:ContentDialog x:Class="TouchChan.Views.ExternalLauncherTestDialog"
+                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                  xmlns:local="clr-namespace:TouchChan"
+                  xmlns:ui="urn:avaron:ui"
+                  Title="{x:Static local:Strings.TestLauncherTitle}"
+                  DefaultButton="Primary" IsPrimaryButtonEnabled="{Binding CanStart.Value}"
+                  PrimaryButtonText="{x:Static local:Strings.ExternalDialogStartTest}"
+                  SecondaryButtonText="{x:Static local:Strings.Cancel}">
+    <StackPanel MinWidth="280">
+        <TextBlock Text="{x:Static local:Strings.ExternalDialogExistingGames}" Margin="0,0,0,6" />
+        <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Games}"
+                  AutomationProperties.Name="{x:Static local:Strings.ExternalDialogExistingGames}"
+                  SelectedItem="{Binding SelectedGame.Value, Mode=TwoWay}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Name.Value}" TextTrimming="CharacterEllipsis" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <Button Margin="0,16" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                Command="{Binding BrowseCommand}" AutomationProperties.Name="{x:Static local:Strings.ExternalDialogSelectOther}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource ButtonIcon}" Text="&#xE8E5;" />
+                <TextBlock Text="{x:Static local:Strings.ExternalDialogSelectOther}" />
+            </StackPanel>
+        </Button>
+        <TextBlock Text="{x:Static local:Strings.ExternalDialogPathHeader}" Margin="0,0,0,6" />
+        <Grid>
+            <TextBox x:Name="GamePath" IsReadOnly="True" Text="{Binding TestGamePath.Value, Mode=OneWay}"
+                     AutomationProperties.Name="{x:Static local:Strings.ExternalDialogPathHeader}" />
+            <TextBlock Style="{StaticResource PathPlaceholder}" DataContext="{Binding TestGamePath.Value}"
+                       Text="{x:Static local:Strings.ExternalDialogPathPlaceholder}" />
+        </Grid>
+        <Border Margin="0,16,0,0" CornerRadius="4" Padding="16,12" BorderThickness="1"
+                BorderBrush="{DynamicResource InfoBarBorderBrush}" Background="{DynamicResource InfoBarWarningSeverityBackgroundBrush}">
+            <DockPanel>
+                <TextBlock Style="{StaticResource ButtonIcon}" Foreground="{DynamicResource InfoBarWarningSeverityIconBackground}"
+                           Text="&#xE7BA;" />
+                <TextBlock Text="{x:Static local:Strings.ExternalDialogWarning}" TextWrapping="Wrap" />
+            </DockPanel>
+        </Border>
+    </StackPanel>
+</ui:ContentDialog>

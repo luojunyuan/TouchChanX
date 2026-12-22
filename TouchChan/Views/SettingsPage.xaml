@@ -1,0 +1,140 @@
+<UserControl x:Class="TouchChan.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TouchChan" xmlns:views="clr-namespace:TouchChan.Views"
+             xmlns:ui="urn:avaron:ui">
+    <UserControl.Resources>
+        <Style x:Key="ParentLink" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="FontSize" Value="25" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" Padding="8,0"
+                                CornerRadius="{DynamicResource ControlCornerRadius}">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                    <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,24,0,10" />
+        </Style>
+    </UserControl.Resources>
+    <Grid MaxWidth="1024">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="24,10" MinHeight="44">
+            <StackPanel x:Name="ParentCrumb" Visibility="Collapsed" Orientation="Horizontal">
+                <Button x:Name="SettingsLink" Margin="-8,0,0,0" Style="{StaticResource ParentLink}"
+                        Content="{x:Static local:Strings.SettingsTitle}" Command="{Binding CloseAbout}"
+                        AutomationProperties.Name="{x:Static local:Strings.BackToSettings}" />
+                <TextBlock Text="&#xE76C;" Style="{StaticResource Symbol}" FontSize="14" Margin="4,0,12,0"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+            <TextBlock x:Name="Heading" Text="{x:Static local:Strings.SettingsTitle}" VerticalAlignment="Center"
+                       AutomationProperties.HeadingLevel="Level1" FontSize="25" FontWeight="SemiBold" />
+        </StackPanel>
+        <ui:SmoothScrollViewer x:Name="SettingsList" Grid.Row="1" Style="{StaticResource PageScroll}">
+            <StackPanel Margin="24,6,24,28">
+                <TextBlock Style="{StaticResource SectionTitle}" Margin="0" Text="{x:Static local:Strings.LauncherHeader}" />
+                <TextBlock Style="{StaticResource SecondaryText}" Text="{Binding Scope}" Margin="0,5,0,14" />
+                <ui:SettingsCard Header="{x:Static local:Strings.LauncherPathHeader}" HeaderIcon="&#xE756;">
+                    <ui:SettingsCard.Description>
+                        <TextBlock TextWrapping="Wrap">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="{Binding PathText.Value}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding PathText.Value}" Value="">
+                                            <Setter Property="Text" Value="{x:Static local:Strings.LauncherPathPlaceholder}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </ui:SettingsCard.Description>
+                    <Button Command="{Binding Browse}" Content="{x:Static local:Strings.Browse}" MinHeight="40" MinWidth="88" />
+                </ui:SettingsCard>
+                <ui:SettingsExpander Margin="0,5,0,0" Header="{x:Static local:Strings.Advanced}" HeaderIcon="&#xE9E9;"
+                                     IsExpanded="{Binding Advanced, Mode=OneWay}">
+                    <ui:SettingsExpander.Items>
+                        <StackPanel Margin="18,14">
+                            <TextBlock Text="{x:Static local:Strings.LauncherArgumentsHeader}" />
+                            <DockPanel Margin="0,6">
+                                <Button DockPanel.Dock="Right" Margin="10,0,0,0" Command="{Binding Insert}" MinHeight="40" Content="{x:Static local:Strings.InsertGamePath}" />
+                                <TextBox Text="{Binding Arguments.Value, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center"
+                                         AutomationProperties.Name="{x:Static local:Strings.LauncherArgumentsHeader}" />
+                            </DockPanel>
+                            <TextBlock Text="{x:Static local:Strings.LauncherArgumentsHint}" Style="{StaticResource SecondaryText}" />
+                        </StackPanel>
+                        <ui:SettingsCard Header="{x:Static local:Strings.CommandPreviewHeader}" Description="{Binding Preview.Value}">
+                            <Button Command="{Binding Test}" IsEnabled="{Binding Valid.Value}" MinHeight="40" Content="{x:Static local:Strings.TestLaunch}" />
+                        </ui:SettingsCard>
+                    </ui:SettingsExpander.Items>
+                </ui:SettingsExpander>
+                <TextBlock Text="{Binding Error.Value}" Foreground="{DynamicResource SystemFillColorCriticalBrush}" TextWrapping="Wrap">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Margin" Value="0,8,0,0" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Error.Value}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static local:Strings.Appearance}" />
+                <ui:SettingsCard Header="{x:Static local:Strings.LegacyDot}" Description="{x:Static local:Strings.LegacyDotHint}">
+                    <ui:SettingsCard.HeaderIcon>
+                        <Border Width="28" Height="28" Background="#2A2A2A" BorderBrush="#808080" BorderThickness="1">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="14" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding LegacyDot.Value}" Value="True">
+                                            <Setter Property="CornerRadius" Value="6.5" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <views:TouchGlyph />
+                        </Border>
+                    </ui:SettingsCard.HeaderIcon>
+                    <ToggleButton Style="{StaticResource ToggleSwitchStyle}" MinHeight="42" AutomationProperties.Name="{x:Static local:Strings.LegacyDot}"
+                                  IsChecked="{Binding LegacyDot.Value, Mode=TwoWay}" />
+                </ui:SettingsCard>
+                <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static local:Strings.MainNavAbout}" />
+                <ui:SettingsCard x:Name="AboutCard" IsClickEnabled="True" Command="{Binding OpenAbout}"
+                                 Header="{x:Static local:Strings.DisplayName}" Description="{x:Static local:Strings.AboutSummary}"
+                                 AutomationProperties.Name="{x:Static local:Strings.MainNavAbout}" AutomationProperties.HelpText="{Binding About.Version}">
+                    <ui:SettingsCard.HeaderIcon>
+                        <Image Source="/TouchChan;component/Images/StoreLogo.png" Width="28" Height="28"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
+                    </ui:SettingsCard.HeaderIcon>
+                    <TextBlock Text="{Binding About.Version}" Style="{StaticResource SecondaryText}" />
+                </ui:SettingsCard>
+            </StackPanel>
+        </ui:SmoothScrollViewer>
+        <ui:SmoothScrollViewer x:Name="AboutDetails" Grid.Row="1" Style="{StaticResource PageScroll}" Visibility="Collapsed">
+            <views:AboutPage Margin="24,6,24,28" DataContext="{Binding About}" />
+        </ui:SmoothScrollViewer>
+    </Grid>
+</UserControl>

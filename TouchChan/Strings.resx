@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DisplayName" xml:space="preserve">
+    <value>TouchChan</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Browse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="MainNavAbout" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="AboutSummary" xml:space="preserve">
+    <value>Source code, feedback, and license</value>
+  </data>
+  <data name="BackToSettings" xml:space="preserve">
+    <value>Back to settings</value>
+  </data>
+  <data name="HomeAddGame" xml:space="preserve">
+    <value>Add Game</value>
+  </data>
+  <data name="HomeDropHint" xml:space="preserve">
+    <value>Drop an .exe or .lnk to add a game</value>
+  </data>
+  <data name="HomeRename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="HomeRemove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="HomeLaunchFailedTitle" xml:space="preserve">
+    <value>Launch failed</value>
+  </data>
+  <data name="HomeDisplayNameHeader" xml:space="preserve">
+    <value>Display name</value>
+  </data>
+  <data name="HomeRenameTitle" xml:space="preserve">
+    <value>Rename game</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Control Windows games with a floating menu and touch gestures.</value>
+  </data>
+  <data name="AboutOpenSourceHeader" xml:space="preserve">
+    <value>TouchChanX on GitHub</value>
+  </data>
+  <data name="AboutOpenSourceDescription" xml:space="preserve">
+    <value>View the source code, report a bug, or suggest a feature.</value>
+  </data>
+  <data name="AboutQqHeader" xml:space="preserve">
+    <value>QQ group</value>
+  </data>
+  <data name="AboutQqDescription" xml:space="preserve">
+    <value>Share feedback and ideas with the developer and discuss new features.</value>
+  </data>
+  <data name="QqGroupNumber" xml:space="preserve">
+    <value>942698378</value>
+  </data>
+  <data name="AboutLicenseNotice" xml:space="preserve">
+    <value>TouchChan is distributed under the MIT license.</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="LegacyDot" xml:space="preserve">
+    <value>Classic floating button</value>
+  </data>
+  <data name="LegacyDotHint" xml:space="preserve">
+    <value>Turn on to use a rounded square. Changes apply immediately and are saved automatically.</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="LauncherPathHeader" xml:space="preserve">
+    <value>Launcher program</value>
+  </data>
+  <data name="LauncherPathPlaceholder" xml:space="preserve">
+    <value>Select a launcher program</value>
+  </data>
+  <data name="LauncherArgumentsHeader" xml:space="preserve">
+    <value>Launch arguments</value>
+  </data>
+  <data name="InsertGamePath" xml:space="preserve">
+    <value>Insert game path</value>
+  </data>
+  <data name="CommandPreviewHeader" xml:space="preserve">
+    <value>Command to execute</value>
+  </data>
+  <data name="TestLaunch" xml:space="preserve">
+    <value>Test launch…</value>
+  </data>
+  <data name="LauncherPathInvalid" xml:space="preserve">
+    <value>The launcher program is invalid. Select an existing .exe file.</value>
+  </data>
+  <data name="LauncherArgumentsHint" xml:space="preserve">
+    <value>{GamePath} is replaced with the full path to the game executable.</value>
+  </data>
+  <data name="LauncherArgumentsInvalid" xml:space="preserve">
+    <value>The launch arguments are invalid. They must contain an unquoted {GamePath}.</value>
+  </data>
+  <data name="TestLauncherTitle" xml:space="preserve">
+    <value>Test launcher</value>
+  </data>
+  <data name="ExternalDialogStartTest" xml:space="preserve">
+    <value>Start test</value>
+  </data>
+  <data name="ExternalDialogExistingGames" xml:space="preserve">
+    <value>Game library</value>
+  </data>
+  <data name="ExternalDialogSelectOther" xml:space="preserve">
+    <value>Select another game…</value>
+  </data>
+  <data name="ExternalDialogPathHeader" xml:space="preserve">
+    <value>Test game path</value>
+  </data>
+  <data name="ExternalDialogPathPlaceholder" xml:space="preserve">
+    <value>Select the game executable</value>
+  </data>
+  <data name="LinkFailed" xml:space="preserve">
+    <value>Unable to open the link.</value>
+  </data>
+  <data name="ClipboardFailed" xml:space="preserve">
+    <value>Unable to access the clipboard.</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>Unable to save local settings.</value>
+  </data>
+  <data name="HomeTitle" xml:space="preserve">
+    <value>Game library</value>
+  </data>
+  <data name="HomeLaunch" xml:space="preserve">
+    <value>Launch</value>
+  </data>
+  <data name="HomeDragCaption" xml:space="preserve">
+    <value>Drop to add games</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Game tools</value>
+  </data>
+  <data name="ToolsHint" xml:space="preserve">
+    <value>All games share these settings. Taps and gestures only work inside the active game area.</value>
+  </data>
+  <data name="Tap" xml:space="preserve">
+    <value>Tap to click</value>
+  </data>
+  <data name="TapHint" xml:space="preserve">
+    <value>Send mouse clicks to the game when you tap.</value>
+  </data>
+  <data name="Gestures" xml:space="preserve">
+    <value>Touch gestures</value>
+  </data>
+  <data name="GesturesHint" xml:space="preserve">
+    <value>Tap with two fingers for right-click or three for Space. Swipe with two to scroll.</value>
+  </data>
+  <data name="Battery" xml:space="preserve">
+    <value>Battery overlay</value>
+  </data>
+  <data name="BatteryHint" xml:space="preserve">
+    <value>Show battery life and power at the top right, even with no game open.</value>
+  </data>
+  <data name="BatteryOnBattery" xml:space="preserve">
+    <value>On battery</value>
+  </data>
+  <data name="BatteryCharging" xml:space="preserve">
+    <value>Charging</value>
+  </data>
+  <data name="BatteryPlugged" xml:space="preserve">
+    <value>Plugged in</value>
+  </data>
+  <data name="BatteryUnknown" xml:space="preserve">
+    <value>Battery status unavailable</value>
+  </data>
+  <data name="BatteryTimeLeft" xml:space="preserve">
+    <value>Time left</value>
+  </data>
+  <data name="BatteryPowerDraw" xml:space="preserve">
+    <value>Avg. power</value>
+  </data>
+  <data name="BatteryCapacity" xml:space="preserve">
+    <value>Remaining</value>
+  </data>
+  <data name="BatteryChargeRate" xml:space="preserve">
+    <value>Charge rate</value>
+  </data>
+  <data name="BatteryTimeHours" xml:space="preserve">
+    <value>{0}h {1}m</value>
+  </data>
+  <data name="BatteryTimeMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="BatteryTimeToFull" xml:space="preserve">
+    <value>To full</value>
+  </data>
+  <data name="NoBattery" xml:space="preserve">
+    <value>No battery detected</value>
+  </data>
+  <data name="Manage" xml:space="preserve">
+    <value>Manage game</value>
+  </data>
+  <data name="AttachGame" xml:space="preserve">
+    <value>Attach to game</value>
+  </data>
+  <data name="ReturnGame" xml:space="preserve">
+    <value>Return</value>
+  </data>
+  <data name="Starting" xml:space="preserve">
+    <value>Starting…</value>
+  </data>
+  <data name="LastPlayed" xml:space="preserve">
+    <value>Last played {0:d}</value>
+  </data>
+  <data name="NeverPlayed" xml:space="preserve">
+    <value>Never played</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Launch options</value>
+  </data>
+  <data name="NextLaunch" xml:space="preserve">
+    <value>Next launch</value>
+  </data>
+  <data name="Direct" xml:space="preserve">
+    <value>Launch directly</value>
+  </data>
+  <data name="EditLauncher" xml:space="preserve">
+    <value>Launcher settings…</value>
+  </data>
+  <data name="DpiOption" xml:space="preserve">
+    <value>High DPI compatibility</value>
+  </data>
+  <data name="DpiHint" xml:space="preserve">
+    <value>Ask Windows to let the game handle DPI scaling.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back to library</value>
+  </data>
+  <data name="Advanced" xml:space="preserve">
+    <value>Advanced options</value>
+  </data>
+  <data name="SharedLauncher" xml:space="preserve">
+    <value>Choose whether to use this launcher for each game. Valid changes are saved automatically.</value>
+  </data>
+  <data name="ConfigureForGame" xml:space="preserve">
+    <value>Editing enables this launcher for {0}. Changes are saved automatically and shared by games using it.</value>
+  </data>
+  <data name="LauncherHeader" xml:space="preserve">
+    <value>External launcher</value>
+  </data>
+  <data name="LauncherInvalid" xml:space="preserve">
+    <value>Check the launcher path and arguments.</value>
+  </data>
+  <data name="GameArgumentHint" xml:space="preserve">
+    <value>Pass the path to an existing game (.exe) or shortcut (.lnk).</value>
+  </data>
+  <data name="MissingGame" xml:space="preserve">
+    <value>Game file not found. Add the game again.</value>
+  </data>
+  <data name="NoGameWindow" xml:space="preserve">
+    <value>No game window appeared. Check the selected program and launch options.</value>
+  </data>
+  <data name="ExternalDialogWarning" xml:space="preserve">
+    <value>This will run the selected game with the current options.</value>
+  </data>
+  <data name="MenuDevice" xml:space="preserve">
+    <value>Device</value>
+  </data>
+  <data name="MenuGame" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="MenuBack" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="MenuVolumeUp" xml:space="preserve">
+    <value>Volume up</value>
+  </data>
+  <data name="MenuVolumeDown" xml:space="preserve">
+    <value>Volume down</value>
+  </data>
+  <data name="MenuScreen" xml:space="preserve">
+    <value>Screenshot</value>
+  </data>
+  <data name="MenuDesk" xml:space="preserve">
+    <value>Desktop</value>
+  </data>
+  <data name="MenuTasks" xml:space="preserve">
+    <value>Task view</value>
+  </data>
+  <data name="MenuQuick" xml:space="preserve">
+    <value>Quick settings</value>
+  </data>
+  <data name="MenuPad" xml:space="preserve">
+    <value>Touchpad</value>
+  </data>
+  <data name="MenuFull" xml:space="preserve">
+    <value>Full screen</value>
+  </data>
+  <data name="MenuMove" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="MenuStretch" xml:space="preserve">
+    <value>Fit screen</value>
+  </data>
+  <data name="MenuClose" xml:space="preserve">
+    <value>Close game</value>
+  </data>
+  <data name="MenuDim" xml:space="preserve">
+    <value>Dim</value>
+  </data>
+  <data name="MenuBright" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="MenuLock" xml:space="preserve">
+    <value>Lock</value>
+  </data>
+  <data name="Freeze" xml:space="preserve">
+    <value>Freeze</value>
+  </data>
+  <data name="MenuUnlock" xml:space="preserve">
+    <value>Unlock</value>
+  </data>
+  <data name="FreezeError" xml:space="preserve">
+    <value>Unable to freeze the game.</value>
+  </data>
+  <data name="MenuUp" xml:space="preserve">
+    <value>Up</value>
+  </data>
+  <data name="MenuDown" xml:space="preserve">
+    <value>Down</value>
+  </data>
+  <data name="MenuLeft" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="MenuRight" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="RightClick" xml:space="preserve">
+    <value>Right click</value>
+  </data>
+  <data name="SpaceKey" xml:space="preserve">
+    <value>Space</value>
+  </data>
+  <data name="ScrollUp" xml:space="preserve">
+    <value>Scroll up</value>
+  </data>
+  <data name="ScrollDown" xml:space="preserve">
+    <value>Scroll down</value>
+  </data>
+  <data name="InputError" xml:space="preserve">
+    <value>Could not activate touch input.</value>
+  </data>
+  <data name="ChooseLauncher" xml:space="preserve">
+    <value>Choose external launcher…</value>
+  </data>
+</root>
