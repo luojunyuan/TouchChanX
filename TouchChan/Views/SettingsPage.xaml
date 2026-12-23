@@ -72,7 +72,7 @@
                     </ui:SettingsCard.Description>
                     <Button Command="{Binding Browse}" Content="{x:Static local:Strings.Browse}" MinHeight="40" MinWidth="88" />
                 </ui:SettingsCard>
-                <ui:SettingsExpander Margin="0,5,0,0" Header="{x:Static local:Strings.Advanced}" HeaderIcon="&#xE9E9;"
+                <ui:SettingsExpander x:Name="LauncherOptions" Margin="0,5,0,0" Header="{x:Static local:Strings.Advanced}" HeaderIcon="&#xE9E9;"
                                      IsExpanded="{Binding Advanced, Mode=OneWay}">
                     <ui:SettingsExpander.Items>
                         <StackPanel Margin="18,14">
@@ -104,23 +104,39 @@
                 <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static local:Strings.Appearance}" />
                 <ui:SettingsCard Header="{x:Static local:Strings.LegacyDot}" Description="{x:Static local:Strings.LegacyDotHint}">
                     <ui:SettingsCard.HeaderIcon>
-                        <Border Width="28" Height="28" Background="#2A2A2A" BorderBrush="#808080" BorderThickness="1">
-                            <Border.Style>
-                                <Style TargetType="Border">
-                                    <Setter Property="CornerRadius" Value="14" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding LegacyDot.Value}" Value="True">
-                                            <Setter Property="CornerRadius" Value="6.5" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Border.Style>
-                            <views:TouchGlyph />
-                        </Border>
+                        <views:TouchGlyph Width="28" Height="28" Legacy="{Binding Dot.LegacyDot.Value}" />
                     </ui:SettingsCard.HeaderIcon>
-                    <ToggleButton Style="{StaticResource ToggleSwitchStyle}" MinHeight="42" AutomationProperties.Name="{x:Static local:Strings.LegacyDot}"
-                                  IsChecked="{Binding LegacyDot.Value, Mode=TwoWay}" />
+                    <ui:ToggleSwitch Style="{StaticResource ToolSwitch}" AutomationProperties.Name="{x:Static local:Strings.LegacyDot}"
+                                     IsOn="{Binding Dot.LegacyDot.Value, Mode=TwoWay}" />
                 </ui:SettingsCard>
+                <ui:SettingsExpander x:Name="TouchOptions" Margin="0,4,0,0" HeaderIcon="&#xED5F;"
+                                     Header="{x:Static local:Strings.CustomTouch}" Description="{x:Static local:Strings.CustomTouchHint}">
+                    <ui:SettingsExpander.Items>
+                        <ui:SettingsCard Header="{x:Static local:Strings.DoubleTap}" Description="{x:Static local:Strings.DoubleHint}">
+                            <ComboBox ItemsSource="{Binding Dot.Shortcuts}" DisplayMemberPath="Value" SelectedValuePath="Key"
+                                      SelectedValue="{Binding Dot.DoubleTap.Value, Mode=TwoWay}" MinWidth="150"
+                                      AutomationProperties.Name="{x:Static local:Strings.DoubleTap}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard Header="{x:Static local:Strings.LockPosition}">
+                            <ui:ToggleSwitch Style="{StaticResource ToolSwitch}" IsOn="{Binding Dot.Locked.Value, Mode=TwoWay}"
+                                             AutomationProperties.Name="{x:Static local:Strings.LockPosition}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard Header="{x:Static local:Strings.ReduceMotion}">
+                            <ui:ToggleSwitch Style="{StaticResource ToolSwitch}" IsOn="{Binding Dot.ReduceMotion.Value, Mode=TwoWay}"
+                                             AutomationProperties.Name="{x:Static local:Strings.ReduceMotion}" />
+                        </ui:SettingsCard>
+                        <ui:SettingsCard Header="{x:Static local:Strings.IdleOpacity}">
+                            <StackPanel Orientation="Horizontal">
+                                <Slider Value="{Binding Dot.Opacity.Value, Mode=TwoWay}" Minimum="0.15" Maximum="1" TickFrequency="0.05"
+                                        SmallChange="0.05" LargeChange="0.1" IsSnapToTickEnabled="True" Width="148"
+                                        AutomationProperties.Name="{x:Static local:Strings.IdleOpacity}" />
+                                <TextBlock VerticalAlignment="Center" TextAlignment="Right" MinWidth="54"
+                                           Text="{Binding Dot.Opacity.Value, StringFormat={}{0:P0}}" />
+                            </StackPanel>
+                        </ui:SettingsCard>
+                        <views:MenuEditor DataContext="{Binding Dot}" />
+                    </ui:SettingsExpander.Items>
+                </ui:SettingsExpander>
                 <TextBlock Style="{StaticResource SectionTitle}" Text="{x:Static local:Strings.MainNavAbout}" />
                 <ui:SettingsCard x:Name="AboutCard" IsClickEnabled="True" Command="{Binding OpenAbout}"
                                  Header="{x:Static local:Strings.DisplayName}" Description="{x:Static local:Strings.AboutSummary}"

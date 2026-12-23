@@ -1,3 +1,5 @@
+using System.Windows;
+
 namespace TouchChan.Models;
 
 internal enum MenuPage { Home, Device, Game, Move }
@@ -10,68 +12,76 @@ internal enum MenuAction
     MoveUp, MoveDown, MoveLeft, MoveRight
 }
 
-internal enum Cell
+internal sealed record MenuItemModel(MenuTarget Target, string Image, string Label, Point Center, Rect Hit)
 {
-    TopLeft, Top, TopRight,
-    Left, Center, Right,
-    BottomLeft, Bottom, BottomRight
+    public bool IsBack => Image == "BackArrow";
 }
 
-internal sealed record MenuItemModel(Cell Cell, MenuTarget Target, string Glyph, string Text)
+/// <summary>The same 390-point coordinate space drives the drawing, page transitions and hit tests.</summary>
+internal sealed class TouchMenu
 {
-    public int Row => (int)Cell / 3;
-    public int Column => (int)Cell % 3;
-    public bool IsBack => Cell == Cell.Center;
-}
+    private const int Side = AssistiveLayout.MenuSide;
+    private static readonly Point Middle = new(Side / 2, Side / 2);
 
-internal sealed record TouchMenu(MenuPage Page, MenuPage Parent, Cell Origin, MenuItemModel[] Items)
-{
+    public MenuPage Page { get; }
+    public MenuPage Parent { get; }
+    public MenuItemModel[] Items { get; }
+    public Point Entry { get; }
+
+    public TouchMenu(MenuPage page, TouchMenu parent, params MenuTarget[] targets)
+        : this(page, parent, Array.ConvertAll(targets, MenuChoice.Find)) { }
+
+    public TouchMenu(MenuPage page, TouchMenu? parent, MenuChoice[] buttons)
+    {
+        Page = page;
+        Parent = parent?.Page ?? page;
+        Entry = parent?.Items.FirstOrDefault(item => item.Target.Equals((MenuTarget)page))?.Center ?? Middle;
+        var spots = Anchors(buttons.Length);
+        Items = new MenuItemModel[buttons.Length + (parent == null ? 0 : 1)];
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            var (target, icon, label) = buttons[i];
+            var center = new Point(spots[i].X * Side, spots[i].Y * Side);
+            var bounds = new Rect(center.X - 30, center.Y - 30, 60, 82);
+            Items[i] = new(target, icon, label, center, Rect.Inflate(bounds, 20, 20));
+        }
+        if (parent != null)
+            Items[^1] = new(Parent, "BackArrow", "", Middle, new(Middle.X - 50, Middle.Y - 50, 100, 100));
+    }
+
+    public MenuItemModel Find(MenuTarget target) => Items.First(item => item.Target.Equals(target));
+
+    public int HitTest(Point p, Rect frame)
+    {
+        if (!frame.Contains(p)) return -1;
+        var local = (Point)((p - frame.Location) * (Side / frame.Width));
+        if (Page != MenuPage.Home && Math.Abs(local.X - Middle.X) < 23 && Math.Abs(local.Y - Middle.Y) < 23)
+            return Items.Length - 1;
+        for (int i = 0; i < Items.Length; i++)
+            if (Items[i].Hit.Contains(local)) return i;
+        return -1;
+    }
+
+    public Point Center(MenuTarget target, Rect frame) =>
+        frame.Location + (Vector)Find(target).Center * (frame.Width / Side);
+
     internal static bool CanRepeat(MenuAction action) => action is
         MenuAction.MoveUp or MenuAction.MoveDown or MenuAction.MoveLeft or MenuAction.MoveRight or
         MenuAction.VolumeUp or MenuAction.VolumeDown or MenuAction.Dim or MenuAction.Brighten;
 
-    // Each page opens from its entry on the parent page. The center always goes back.
-    internal static TouchMenu For(MenuPage page) => page switch
+    // WpfTouch normalized positions. See TouchChan.Tests/Fixtures/Layout/centers.tsv.
+    internal static Point[] Anchors(int count, bool device = false) => count switch
     {
-        MenuPage.Home => new(page, page, Cell.Center,
-        [
-            new(Cell.Top, MenuPage.Device, "\uE70A", Strings.MenuDevice),
-            new(Cell.Left, MenuPage.Game, "\uE7FC", Strings.MenuGame),
-            new(Cell.Right, MenuAction.Screenshot, "\uF406", Strings.MenuScreen),
-            new(Cell.Bottom, MenuAction.ToggleFullscreen, "\uE740", Strings.MenuFull)
-        ]),
-        MenuPage.Device => new(page, MenuPage.Home, Cell.Top,
-        [
-            new(Cell.TopLeft, MenuAction.VolumeDown, "\uE993", Strings.MenuVolumeDown),
-            new(Cell.Top, MenuAction.VolumeUp, "\uE995", Strings.MenuVolumeUp),
-            new(Cell.TopRight, MenuAction.Screenshot, "\uF406", Strings.MenuScreen),
-            new(Cell.Left, MenuAction.TaskView, "\uE7C4", Strings.MenuTasks),
-            Back(MenuPage.Home),
-            new(Cell.Right, MenuAction.QuickSettings, "\uE713", Strings.MenuQuick),
-            new(Cell.BottomLeft, MenuAction.Touchpad, "\uEFA5", Strings.MenuPad),
-            new(Cell.Bottom, MenuAction.ShowDesktop, "\uE7F4", Strings.MenuDesk)
-        ]),
-        MenuPage.Game => new(page, MenuPage.Home, Cell.Left,
-        [
-            new(Cell.Top, MenuAction.ToggleFullscreen, "\uE740", Strings.MenuFull),
-            new(Cell.TopRight, MenuPage.Move, "\uE7C2", Strings.MenuMove),
-            new(Cell.Left, MenuAction.ToggleStretch, "\uE799", Strings.MenuStretch),
-            Back(MenuPage.Home),
-            new(Cell.Right, MenuAction.CloseGame, "\uE8BB", Strings.MenuClose),
-            new(Cell.BottomLeft, MenuAction.Dim, "\uED3A", Strings.MenuDim),
-            new(Cell.Bottom, MenuAction.Brighten, "\uED39", Strings.MenuBright),
-            new(Cell.BottomRight, MenuAction.LockGame, "\uE72E", Strings.MenuLock)
-        ]),
-        MenuPage.Move => new(page, MenuPage.Game, Cell.TopRight,
-        [
-            new(Cell.Top, MenuAction.MoveUp, "\uE70E", Strings.MenuUp),
-            new(Cell.Left, MenuAction.MoveLeft, "\uE76B", Strings.MenuLeft),
-            Back(MenuPage.Game),
-            new(Cell.Right, MenuAction.MoveRight, "\uE76C", Strings.MenuRight),
-            new(Cell.Bottom, MenuAction.MoveDown, "\uE70D", Strings.MenuDown)
-        ]),
-        _ => throw new ArgumentOutOfRangeException(nameof(page))
+        1 => [new(.5, .5)],
+        2 => [new(.203, .47), new(.806, .47)],
+        3 => [new(.5, .15), new(.203, .47), new(.806, .47)],
+        4 => [new(.5, .15), new(.203, .47), new(.806, .47), new(.5, .771)],
+        5 when device => [new(.5, .127), new(.161, .475), new(.854, .475), new(.331, .753), new(.669, .753)],
+        6 when device => [new(.331, .127), new(.669, .127), new(.161, .475), new(.854, .475), new(.331, .753), new(.669, .753)],
+        5 => [new(.217, .333), new(.5, .1358), new(.782, .333), new(.217, .645), new(.782, .645)],
+        6 => [new(.217, .333), new(.5, .1358), new(.782, .333), new(.217, .645), new(.782, .645), new(.5, .769)],
+        7 => [new(.205, .151), new(.794, .151), new(.205, .46), new(.794, .46), new(.205, .78), new(.5, .78), new(.794, .78)],
+        8 => [new(.205, .151), new(.5, .151), new(.794, .151), new(.205, .46), new(.794, .46), new(.205, .78), new(.5, .78), new(.794, .78)],
+        _ => throw new ArgumentOutOfRangeException(nameof(count))
     };
-
-    private static MenuItemModel Back(MenuPage to) => new(Cell.Center, to, "\uE72B", Strings.MenuBack);
 }

@@ -61,6 +61,17 @@ internal sealed partial class DesktopTests
             var panel = (Border)page.FindName("ToolsPanel");
             tools.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
             Check(panel.IsKeyboardFocusWithin, "opening tools moves keyboard focus into the flyout");
+            await Task.Delay(180);
+            var toggle = (Avaron.UI.Xaml.Controls.ToggleSwitch)page.FindName("TapSwitch");
+            var togglePoint = toggle.PointToScreen(new(20, toggle.ActualHeight / 2));
+            await TestTouch.Perform(hwnd, hwnd, new((int)togglePoint.X, (int)togglePoint.Y));
+            await Task.Delay(160);
+            Check(toggle.IsOn && panel.IsVisible, "touch toggles Avaron switch without closing tools");
+            var label = (Label)page.FindName("TapLabel");
+            var labelPoint = label.PointToScreen(new(48, label.ActualHeight / 2));
+            await TestTouch.Perform(hwnd, hwnd, new((int)labelPoint.X, (int)labelPoint.Y));
+            await Task.Delay(160);
+            Check(!toggle.IsOn && panel.IsVisible, "touching the tool label toggles it back");
             panel.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(panel), 0, Key.Escape)
             { RoutedEvent = Keyboard.PreviewKeyDownEvent });
             Check(tools.IsKeyboardFocused && !panel.IsVisible, "Escape restores keyboard focus to the invoker");
@@ -69,6 +80,32 @@ internal sealed partial class DesktopTests
             model.Home.SettingsCommand.Execute(default);
             await Task.Delay(200);
             var settings = Find<SettingsPage>(library).Single();
+            var customize = (Avaron.UI.Xaml.Controls.SettingsExpander)settings.FindName("TouchOptions");
+            customize.IsExpanded = true;
+            await Task.Delay(260);
+            var editor = Find<MenuEditor>(customize).Single();
+            var firstSlot = Find<MenuPreview>(editor).First();
+            var scroller = (ScrollViewer)settings.FindName("SettingsList");
+            var iconOffset = firstSlot.TranslatePoint(new(0, 38), scroller);
+            scroller.ScrollToVerticalOffset(scroller.VerticalOffset + iconOffset.Y - scroller.ViewportHeight / 2);
+            await Task.Delay(330);
+            var iconPoint = firstSlot.PointToScreen(new(firstSlot.ActualWidth / 2, 38));
+            Console.WriteLine($"Editor {iconPoint} library {hwnd} receiver {WindowFromPoint(new((int)iconPoint.X, (int)iconPoint.Y))}");
+            await TestTouch.Perform(hwnd, hwnd, new((int)iconPoint.X, (int)iconPoint.Y));
+            await Task.Delay(280);
+            Check(editor.Picker is { IsOpen: true }, "touch an editor icon to choose a command");
+            var picker = editor.Picker!;
+            var item = picker.Items.OfType<MenuItem>().Single(choice => Equals(choice.Header, Strings.MenuDevice));
+            var destination = item.PointToScreen(new(item.ActualWidth / 2, item.ActualHeight / 2));
+            var popup = ((HwndSource)PresentationSource.FromVisual(item)).Handle;
+            await TestTouch.Perform(popup, popup, new((int)destination.X, (int)destination.Y));
+            await Task.Delay(480);
+            Check(model.Dot.Slots.Value[0].Label == Strings.MenuDevice && model.Dot.Slots.Value[2].Label == Strings.MenuGame &&
+                AppSettings.Load(fileName).Assistive.Menu is ["Device", "Screenshot", "Game", ..],
+                "editing swaps icons and persists their command IDs");
+            model.Dot.Reset.Execute(default);
+            customize.IsExpanded = false;
+            await Task.Delay(220);
             var card = (Button)settings.FindName("AboutCard");
             var link = (Button)settings.FindName("SettingsLink");
             card.BringIntoView();

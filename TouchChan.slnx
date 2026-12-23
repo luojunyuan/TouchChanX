@@ -6,6 +6,8 @@
   <Folder Name="/Avaron/">
     <Project Path="../../Avaron/src/Avaron.UI.Scrolling/Avaron.UI.Scrolling.csproj" />
     <Project Path="../../Avaron/src/Avaron.UI.Xaml.Controls.ContentDialog/Avaron.UI.Xaml.Controls.ContentDialog.csproj" />
+    <Project Path="../../Avaron/src/Avaron.UI.Xaml.Controls.InfoBadge/Avaron.UI.Xaml.Controls.InfoBadge.csproj" />
+    <Project Path="../../Avaron/src/Avaron.UI.Xaml.Controls.ToggleSwitch/Avaron.UI.Xaml.Controls.ToggleSwitch.csproj" />
     <Project Path="../../Avaron/src/Avaron.UI.Xaml.Controls.SettinngsControls/Avaron.UI.Xaml.Controls.SettinngsControls.csproj" />
     <Project Path="../../Avaron/src/Avaron.UI.Xaml.Controls.TitleBar/Avaron.UI.Xaml.Controls.TitleBar.csproj" />
   </Folder>

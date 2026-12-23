@@ -9,7 +9,8 @@ internal sealed record LauncherEdit(LauncherSettings Launcher, GameEntryViewMode
 
 public sealed class SettingsPageViewModel
 {
-    public BindableReactiveProperty<bool> LegacyDot { get; }
+    internal ReactiveProperty<bool> ShowDotSettings { get; } = new();
+    public AssistiveSettingsViewModel Dot { get; }
     public BindableReactiveProperty<string> PathText { get; }
     public BindableReactiveProperty<string> Arguments { get; }
     public BindableReactiveProperty<string> Preview { get; }
@@ -28,9 +29,10 @@ public sealed class SettingsPageViewModel
     internal Observable<LauncherEdit> Edits { get; }
 
     internal SettingsPageViewModel(LauncherSettings launcher, GameEntryViewModel? game, IReadOnlyList<GameEntryViewModel> games,
-        BindableReactiveProperty<bool> legacyDot, IUserDialogs dialogs, Func<LaunchRequest, Task> test)
+        AssistiveSettingsViewModel dot,
+        IUserDialogs dialogs, Func<LaunchRequest, Task> test)
     {
-        LegacyDot = legacyDot;
+        Dot = dot;
         About = new(dialogs);
         IsAboutOpen = OpenAbout.Select(_ => true).Merge(CloseAbout.Select(_ => false))
             .ToReadOnlyReactiveProperty(false);

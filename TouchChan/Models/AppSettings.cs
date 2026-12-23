@@ -17,7 +17,20 @@ public sealed record GameEntry(string Path, string Name)
 public sealed record ToolOptions(bool Tap = false, bool Gestures = false, bool Battery = false);
 // Keep these values stable. Existing settings store the edge as an integer.
 public enum DockEdge { Left = 0, Right = 1, Top = 2, Bottom = 3 }
-public sealed record DockPosition(DockEdge Side = DockEdge.Right, double Fraction = 0.68);
+
+internal readonly record struct AssistiveOptions(bool LegacyDot, bool Locked, bool ReduceMotion,
+    double IdleOpacity, MenuChoice? DoubleTap, TouchMenus Menus);
+
+public sealed record DotSettings
+{
+    public bool Locked { get; init; }
+    public bool ReduceMotion { get; init; }
+    public double IdleOpacity { get; init; } = .4;
+    public string? DoubleTap { get; init; }
+    public string[]? Menu { get; init; }
+}
+
+public sealed record DockPosition(DockEdge Side = DockEdge.Right, double Fraction = 0.75);
 
 public sealed record AppSettings
 {
@@ -27,6 +40,7 @@ public sealed record AppSettings
     public string? SelectedPath { get; init; }
     public ToolOptions Tools { get; init; } = new();
     public bool LegacyDot { get; init; }
+    public DotSettings Assistive { get; init; } = new();
     public DockPosition Dock { get; init; } = new();
 
     // Legacy global option, read only when importing the old library.

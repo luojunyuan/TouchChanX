@@ -22,7 +22,7 @@ public sealed class HomePageViewModel
     public BindableReactiveProperty<bool> Tap { get; }
     public BindableReactiveProperty<bool> Gestures { get; }
     public BindableReactiveProperty<bool> Battery { get; }
-    public BindableReactiveProperty<string> ToolCount { get; }
+    public BindableReactiveProperty<int> ToolCount { get; }
     internal ReadOnlyReactiveProperty<ToolOptions> Tools { get; }
     internal Observable<Unit> Changes { get; }
     public BindableReactiveProperty<string> LauncherName { get; }
@@ -50,8 +50,8 @@ public sealed class HomePageViewModel
         Battery = new(tools.Battery);
         Tools = Observable.CombineLatest(Tap, Gestures, Battery, static (tap, gestures, battery) =>
             new ToolOptions(tap, gestures, battery)).ToReadOnlyReactiveProperty(tools);
-        ToolCount = Tools.Select(t => ((t.Tap ? 1 : 0) + (t.Gestures ? 1 : 0) + (t.Battery ? 1 : 0)).ToString())
-            .ToBindableReactiveProperty("0");
+        ToolCount = Tools.Select(t => (t.Tap ? 1 : 0) + (t.Gestures ? 1 : 0) + (t.Battery ? 1 : 0))
+            .ToBindableReactiveProperty(0);
         GameItems = new(_games);
         foreach (var game in settings.Games ?? [])
             if (game is not null)

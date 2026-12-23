@@ -56,8 +56,13 @@ public partial class MainWindow : Window
     {
         base.OnSourceInitialized(e);
         var source = HwndSource.FromHwnd(new WindowInteropHelper(this).Handle);
-        var games = new GameWorkspace(source, _model.Home.Tools, _model.LegacyDot, _model.Dock);
+        var games = new GameWorkspace(source, _model.Home.Tools, _model.Dot.Options, _model.Dock);
         _games = games;
+        games.Customize.Subscribe(_ =>
+        {
+            _model.CustomizeDot();
+            Reveal();
+        }).AddTo(ref _subscriptions);
         var events = this.Event();
         var selection = events.Presented.Select(visible =>
             visible ? _model.ActivityPath : Observable.Return<string?>(null)).Switch();

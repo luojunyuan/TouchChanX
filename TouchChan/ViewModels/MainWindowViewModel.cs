@@ -14,7 +14,7 @@ public sealed class MainWindowViewModel : IDisposable
     public BindableReactiveProperty<object> Current { get; }
     public BindableReactiveProperty<bool> CanGoBack { get; }
     public BindableReactiveProperty<string> BackLabel { get; }
-    public BindableReactiveProperty<bool> LegacyDot { get; }
+    public AssistiveSettingsViewModel Dot { get; }
     internal ReactiveProperty<DockPosition> Dock { get; }
     internal Observable<Unit> Changes { get; }
     internal Observable<string?> ActivityPath { get; }
@@ -25,7 +25,7 @@ public sealed class MainWindowViewModel : IDisposable
         _launch = launch;
         _launcher = new(LauncherSettings.From(state));
         Dock = new(state.Dock ?? new());
-        LegacyDot = new(state.LegacyDot);
+        Dot = new(state);
         Home = new(state, dialogs, _launcher);
         Current = new(Home);
         CanGoBack = Current.Select(page => page is SettingsPageViewModel).ToBindableReactiveProperty(false);
@@ -35,11 +35,11 @@ public sealed class MainWindowViewModel : IDisposable
             .Switch().ToBindableReactiveProperty(Strings.Back);
 
         Changes = Observable.Merge(Home.Changes, _launcher.Skip(1).AsUnitObservable(),
-            LegacyDot.Skip(1).AsUnitObservable(), Dock.Skip(1).AsUnitObservable());
+            Dot.Options.Skip(1).AsUnitObservable(), Dock.Skip(1).AsUnitObservable());
         ActivityPath = Observable.CombineLatest(Current, Home.SelectedGame, Home.Busy,
             (page, game, busy) => page == Home && !busy ? game?.Path : null).DistinctUntilChanged();
 
-        _subscriptions = Disposable.Combine(
+        _subscriptions = Disposable.Combine(Dot,
             Home.SettingsCommand.Subscribe(_ => Configure(null)),
             Home.ConfigureCommand.Subscribe(_ => Configure(Home.SelectedGame.Value)),
             Home.LaunchSelectedGameCommand.WithLatestFrom(Home.SelectedGame, (_, game) => game)
@@ -59,6 +59,14 @@ public sealed class MainWindowViewModel : IDisposable
             Current.Value = Home;
     }
 
+    internal void CustomizeDot()
+    {
+        if (Current.Value is not SettingsPageViewModel) Configure(null);
+        if (Current.Value is not SettingsPageViewModel settings) return;
+        settings.CloseAbout.Execute(default);
+        settings.ShowDotSettings.Value = true;
+    }
+
     private void Configure(GameEntryViewModel? game)
     {
         if (game != null && _launcher.Value.Path.Length == 0)
@@ -68,7 +76,7 @@ public sealed class MainWindowViewModel : IDisposable
             return;
         }
 
-        Current.Value = new SettingsPageViewModel(_launcher.Value, game, Home.GameItems, LegacyDot, _dialogs, Run);
+        Current.Value = new SettingsPageViewModel(_launcher.Value, game, Home.GameItems, Dot, _dialogs, Run);
     }
 
     private void Commit(LauncherEdit edit)
@@ -120,7 +128,8 @@ public sealed class MainWindowViewModel : IDisposable
         ExternalLauncherArgs = _launcher.Value.Arguments,
         SelectedPath = Home.SelectedGame.Value?.Path,
         Tools = Home.Tools.CurrentValue,
-        LegacyDot = LegacyDot.Value,
+        LegacyDot = Dot.LegacyDot.Value,
+        Assistive = Dot.Snapshot(),
         Dock = Dock.Value
     };
 

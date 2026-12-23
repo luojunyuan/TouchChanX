@@ -103,19 +103,17 @@
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Style="{StaticResource ButtonIcon}" Text="&#xE9E9;" />
                             <TextBlock Text="{x:Static local:Strings.Tools}" />
-                            <Border Margin="9,0,0,0" MinWidth="21" CornerRadius="11" Background="{DynamicResource AccentFillColorDefaultBrush}">
-                                <Border.Style>
-                                    <Style TargetType="Border">
+                            <ui:InfoBadge Value="{Binding ToolCount.Value}" Margin="9,0,0,0" VerticalAlignment="Center">
+                                <ui:InfoBadge.Style>
+                                    <Style TargetType="ui:InfoBadge">
                                         <Style.Triggers>
-                                            <DataTrigger Binding="{Binding ToolCount.Value}" Value="0">
+                                            <Trigger Property="Value" Value="0">
                                                 <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
+                                            </Trigger>
                                         </Style.Triggers>
                                     </Style>
-                                </Border.Style>
-                                <TextBlock Text="{Binding ToolCount.Value}" Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
-                            </Border>
+                                </ui:InfoBadge.Style>
+                            </ui:InfoBadge>
                             <TextBlock Style="{StaticResource Symbol}" Text="&#xE70D;" Margin="9,0,0,0" FontSize="12" />
                         </StackPanel>
                     </Button>
@@ -251,33 +249,45 @@
                             <TextBlock Text="{x:Static local:Strings.Tools}" VerticalAlignment="Center" FontSize="18" FontWeight="SemiBold" Margin="8,0,0,0" />
                         </DockPanel>
                         <TextBlock Margin="8,0,8,10" Style="{StaticResource SecondaryText}" Text="{x:Static local:Strings.ToolsHint}" FontSize="13" />
-                        <ToggleButton Style="{StaticResource ToggleSwitchStyle}" AutomationProperties.Name="{x:Static local:Strings.Tap}" IsChecked="{Binding Tap.Value, Mode=TwoWay}">
-                            <DockPanel>
-                                <TextBlock Text="&#xE962;" Style="{StaticResource ButtonIcon}" FontSize="18" Margin="0,0,14,0" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{x:Static local:Strings.Tap}" FontWeight="SemiBold" />
-                                    <TextBlock Text="{x:Static local:Strings.TapHint}" Style="{StaticResource SecondaryText}" FontSize="12" />
-                                </StackPanel>
-                            </DockPanel>
-                        </ToggleButton>
-                        <ToggleButton Style="{StaticResource ToggleSwitchStyle}" AutomationProperties.Name="{x:Static local:Strings.Gestures}" IsChecked="{Binding Gestures.Value, Mode=TwoWay}">
-                            <DockPanel>
-                                <TextBlock Text="&#xED5F;" Style="{StaticResource ButtonIcon}" FontSize="18" Margin="0,0,14,0" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{x:Static local:Strings.Gestures}" FontWeight="SemiBold" />
-                                    <TextBlock Text="{x:Static local:Strings.GesturesHint}" Style="{StaticResource SecondaryText}" FontSize="12" />
-                                </StackPanel>
-                            </DockPanel>
-                        </ToggleButton>
-                        <ToggleButton Style="{StaticResource ToggleSwitchStyle}" AutomationProperties.Name="{x:Static local:Strings.Battery}" IsChecked="{Binding Battery.Value, Mode=TwoWay}">
-                            <DockPanel>
-                                <TextBlock Text="&#xEBAF;" Style="{StaticResource ButtonIcon}" FontSize="18" Margin="0,0,14,0" />
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{x:Static local:Strings.Battery}" FontWeight="SemiBold" />
-                                    <TextBlock Text="{x:Static local:Strings.BatteryHint}" Style="{StaticResource SecondaryText}" FontSize="12" />
-                                </StackPanel>
-                            </DockPanel>
-                        </ToggleButton>
+                        <DockPanel Margin="8,0" MinHeight="58">
+                            <ui:ToggleSwitch x:Name="TapSwitch" DockPanel.Dock="Right" Style="{StaticResource ToolSwitch}"
+                                             AutomationProperties.Name="{x:Static local:Strings.Tap}" IsOn="{Binding Tap.Value, Mode=TwoWay}" />
+                            <Label x:Name="TapLabel" Target="{Binding ElementName=TapSwitch}" Padding="0,4,12,4" VerticalContentAlignment="Center">
+                                <DockPanel>
+                                    <TextBlock Text="&#xE962;" Style="{StaticResource ButtonIcon}" FontSize="18" Margin="0,0,14,0" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Static local:Strings.Tap}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{x:Static local:Strings.TapHint}" Style="{StaticResource SecondaryText}" FontSize="12" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Label>
+                        </DockPanel>
+                        <DockPanel Margin="8,0" MinHeight="58">
+                            <ui:ToggleSwitch x:Name="GesturesSwitch" DockPanel.Dock="Right" Style="{StaticResource ToolSwitch}"
+                                             AutomationProperties.Name="{x:Static local:Strings.Gestures}" IsOn="{Binding Gestures.Value, Mode=TwoWay}" />
+                            <Label x:Name="GesturesLabel" Target="{Binding ElementName=GesturesSwitch}" Padding="0,4,12,4" VerticalContentAlignment="Center">
+                                <DockPanel>
+                                    <TextBlock Text="&#xED5F;" Style="{StaticResource ButtonIcon}" FontSize="18" Margin="0,0,14,0" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Static local:Strings.Gestures}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{x:Static local:Strings.GesturesHint}" Style="{StaticResource SecondaryText}" FontSize="12" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Label>
+                        </DockPanel>
+                        <DockPanel Margin="8,0" MinHeight="58">
+                            <ui:ToggleSwitch x:Name="BatterySwitch" DockPanel.Dock="Right" Style="{StaticResource ToolSwitch}"
+                                             AutomationProperties.Name="{x:Static local:Strings.Battery}" IsOn="{Binding Battery.Value, Mode=TwoWay}" />
+                            <Label x:Name="BatteryLabel" Target="{Binding ElementName=BatterySwitch}" Padding="0,4,12,4" VerticalContentAlignment="Center">
+                                <DockPanel>
+                                    <TextBlock Text="&#xEBAF;" Style="{StaticResource ButtonIcon}" FontSize="18" Margin="0,0,14,0" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Static local:Strings.Battery}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{x:Static local:Strings.BatteryHint}" Style="{StaticResource SecondaryText}" FontSize="12" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Label>
+                        </DockPanel>
                     </StackPanel>
                 </ScrollViewer>
             </Border>

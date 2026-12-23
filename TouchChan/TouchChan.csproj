@@ -22,11 +22,14 @@
     <ProjectReference Include="$(AvaronRoot)\src\Avaron.UI.Xaml.Controls.TitleBar\Avaron.UI.Xaml.Controls.TitleBar.csproj" />
     <ProjectReference Include="$(AvaronRoot)\src\Avaron.UI.Xaml.Controls.SettinngsControls\Avaron.UI.Xaml.Controls.SettinngsControls.csproj" />
     <ProjectReference Include="$(AvaronRoot)\src\Avaron.UI.Xaml.Controls.ContentDialog\Avaron.UI.Xaml.Controls.ContentDialog.csproj" />
+    <ProjectReference Include="$(AvaronRoot)\src\Avaron.UI.Xaml.Controls.InfoBadge\Avaron.UI.Xaml.Controls.InfoBadge.csproj" />
+    <ProjectReference Include="$(AvaronRoot)\src\Avaron.UI.Xaml.Controls.ToggleSwitch\Avaron.UI.Xaml.Controls.ToggleSwitch.csproj" />
     <ProjectReference Include="$(AvaronRoot)\src\Avaron.UI.Scrolling\Avaron.UI.Scrolling.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Images\StoreLogo.png" />
+    <Resource Include="Images\Assistive\*.png" />
     <EmbeddedResource Update="Strings.resx" GenerateSource="true" Public="true" />
     <ProjectReference Include="..\TouchChan.Input\TouchChan.Input.csproj" />
     <ProjectReference Include="..\TouchChan.Splash\TouchChan.Splash.csproj" />

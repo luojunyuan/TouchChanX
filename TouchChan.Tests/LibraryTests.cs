@@ -99,6 +99,10 @@ internal static class LibraryTests
         check(migrated.Games.Single().LastPlayedAt == null && legacyModel.Home.GameSummary.Value == Strings.NeverPlayed,
             "old libraries do not invent a play date");
         check(!new AppSettings().LegacyDot && !migrated.LegacyDot, "new and legacy settings default to a circle");
+        check(migrated.Assistive is { Menu.Length: 6, IdleOpacity: .4, DoubleTap: null },
+            "older settings get the same assistive defaults");
+        check(TouchMenus.From(["Device", "Device"]) == TouchMenus.Default &&
+              TouchMenus.From(["MissingCommand"]) == TouchMenus.Default, "invalid menu restores accessible defaults");
     }
 
     private static void Shortcut(Action<bool, string> check)

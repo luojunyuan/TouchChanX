@@ -8,6 +8,7 @@ internal static class OverlayTests
     {
         Docking(check);
         Interaction(check);
+        AssistiveTraces.Run(check);
         Battery(check);
     }
 
@@ -20,38 +21,68 @@ internal static class OverlayTests
         foreach (var side in Enum.GetValues<DockEdge>())
         {
             var dock = new DockPosition(side, .25);
-            check(layout.NearestEdge(layout.Anchor(dock)) == dock, $"dock round trip on edge {side}");
+            check(layout.Remember(layout.Anchor(dock)) == dock, $"dock round trip on edge {side}");
         }
-        var tiny = new AssistiveLayout(34, 54);
-        check(tiny.Dot == 34 && tiny.Menu == 34 && tiny.Clamp(new(-10, 100)) == new Point(0, 20),
-            "dot and menu fit tiny clients");
-        check(new AssistiveLayout(34, 34).NearestEdge(new(10, 10)).Fraction == 0, "zero travel has a finite anchor");
+        var pad = new AssistiveLayout(1024, 768);
+        check(pad.Anchor(new()) == new Point(939, 576), "default iPad dock");
+        check((pad.ExitPoint(new(500, 100), new(2500, -100)) - new Point(1024, 47.6)).Length < 1e-8, "first edge crossing");
+        foreach (var size in new[] { new Size(34, 54), new Size(400, 158), new Size(398, 410), new Size(1280, 720) })
+        {
+            var area = new AssistiveLayout(size.Width, size.Height);
+            var anchor = area.Anchor(new());
+            var client = new Rect(size);
+            check(client.Contains(new Rect(anchor, new Size(area.Dot, area.Dot))) && client.Contains(area.MenuFrame(anchor)),
+                $"dot and menu fit {size}");
+        }
     }
 
     private static void Interaction(Action<bool, string> check)
     {
         List<MenuAction> actions = [];
         var dock = new DockPosition(DockEdge.Right, .5);
-        var model = new AssistiveViewModel(dock, saved => dock = saved, actions.Add);
+        using var settings = new AssistiveSettingsViewModel(new());
+        using var model = new AssistiveViewModel(dock, saved => dock = saved, actions.Add, settings.Options.CurrentValue);
         model.Resize(new(600, 400));
-        void Send(PointerPhase phase, MenuTarget? item = null, double x = 0, double y = 0) =>
-            model.Handle(new(phase, new(), new(x, y)), true, item);
+        Point Dot() => model.State.Value.Position + model.Layout.Radius;
+        Point Target(MenuTarget item) => model.State.Value.Menu.Center(item, model.Frame);
+        void Send(PointerPhase phase, Point point) => model.Handle(new(phase, default, point), 1);
+        void Tap(Point p)
+        {
+            Send(PointerPhase.Pressed, p);
+            Send(PointerPhase.Released, p);
+        }
 
-        Send(PointerPhase.Pressed);
-        Send(PointerPhase.Moved, x: -495);
-        Send(PointerPhase.Canceled);
+        Send(PointerPhase.Pressed, Dot());
+        Send(PointerPhase.Canceled, Dot());
+        check(model.State.Value.Mode == AssistiveMode.Idle && actions.Count == 0, "canceled press has no action");
+
+        var origin = Dot();
+        Send(PointerPhase.Pressed, origin);
+        model.Handle(new(PointerPhase.Moved, origin, new(40, 220)), 2);
+        check(model.State.Value.Mode == AssistiveMode.Dragging && actions.Count == 0, "a delayed drag still moves the dot");
+        Send(PointerPhase.Canceled, default);
         check(dock.Side == DockEdge.Left && model.State.Value.Mode == AssistiveMode.Docking, "capture loss snaps without opening");
         model.AnimationEnded();
-        Send(PointerPhase.Pressed);
-        Send(PointerPhase.Released, x: 2);
+
+        Send(PointerPhase.Pressed, Dot());
+        Send(PointerPhase.Moved, new(400, -500));
+        check(model.State.Value.Mode == AssistiveMode.Docking && dock.Side == DockEdge.Top, "exit drops immediately at the top");
+        model.AnimationEnded();
+        Send(PointerPhase.Released, new(80, 80));
+        check(model.State.Value.Mode == AssistiveMode.Idle, "returning an already dropped finger has no effect");
+
+        var start = Dot();
+        Send(PointerPhase.Pressed, start);
+        Send(PointerPhase.Released, start + new Vector(2, 0));
         check(model.State.Value.Mode == AssistiveMode.Opening, "tap tolerance");
         model.AnimationEnded();
-        Send(PointerPhase.Pressed, MenuPage.Device);
-        Send(PointerPhase.Released, MenuPage.Game);
+        Send(PointerPhase.Pressed, Target(MenuPage.Device));
+        Send(PointerPhase.Released, Target(MenuPage.Game));
         check(model.State.Value.Page == MenuPage.Game, "selection follows the release cell");
-        Send(PointerPhase.Released, MenuAction.Dim);
+        Tap(Target(MenuAction.Dim));
         check(model.State.Value.IsMenu && actions.SequenceEqual([MenuAction.Dim]), "repeatable actions keep the menu open");
-        Send(PointerPhase.Released, MenuAction.Screenshot);
+        Tap(Target(MenuPage.Home));
+        Tap(Target(MenuAction.Screenshot));
         check(actions.Count == 1 && model.State.Value.Mode == AssistiveMode.Closing, "command waits for close animation");
         model.Resize(new(500, 450));
         model.AnimationEnded();
@@ -60,12 +91,45 @@ internal static class OverlayTests
 
         foreach (var page in new[] { MenuPage.Device, MenuPage.Game, MenuPage.Move })
         {
-            var menu = TouchMenu.For(page);
-            check(menu.Items.Single(i => i.IsBack).Glyph == "\uE72B", $"{page} uses the back arrow");
-            check(menu.Items.Single(i => i.Cell == Cell.Center).Target.Equals((MenuTarget)menu.Parent) &&
-                  TouchMenu.For(menu.Parent).Items.Single(i => i.Cell == menu.Origin).Target.Equals((MenuTarget)page),
-                $"{page} returns to its origin");
+            var menu = TouchMenus.Default[page];
+            check(menu.Items.Single(i => i.IsBack).Image == "BackArrow", $"{page} uses the back arrow");
+            check(menu.Items.Single(i => i.IsBack).Target.Equals((MenuTarget)menu.Parent) &&
+                  TouchMenus.Default[menu.Parent].Find(page).Center == menu.Entry, $"{page} returns to its origin");
+            check(menu.Items.All(i => menu.Items[menu.HitTest(menu.Center(i.Target, model.Frame), model.Frame)] == i),
+                $"{page} hit tests match scaled icon centers");
         }
+        var options = settings.Options.CurrentValue;
+        model.Configure(options with { Locked = true });
+        var before = Dot();
+        model.Handle(new(PointerPhase.Pressed, before, before), 2);
+        model.Handle(new(PointerPhase.Moved, before, before + new Vector(50, 5)), 2.1);
+        model.Handle(new(PointerPhase.Released, before, before + new Vector(50, 5)), 2.2);
+        check(Dot() == before && model.State.Value.Mode == AssistiveMode.Idle, "locked drag neither moves nor clicks");
+
+        model.Configure(options with { DoubleTap = MenuChoice.Find(MenuPage.Device) });
+        Tap(Dot());
+        check(model.State.Value.Mode == AssistiveMode.Waiting, "only configured double taps delay the first tap");
+        Tap(Dot());
+        check(model.State.Value.Page == MenuPage.Device, "double tap opens a chosen page");
+        model.AnimationEnded();
+        model.Back();
+        check(model.State.Value.Page == MenuPage.Home, "back to home");
+        model.Close();
+        model.AnimationEnded();
+
+        settings.Add.Execute(default);
+        settings.Add.Execute(default);
+        check(settings.Slots.Value.Length == 8 && !settings.Add.CanExecute(), "top menu caps at eight");
+        settings.Slots.Value[0].Assign.Execute(MenuChoice.Find(MenuAction.Dim));
+        for (int i = 0; i < 7; i++) settings.Remove.Execute(default);
+        var single = settings.Snapshot();
+        check(single.Menu is ["Dim"] && !settings.Remove.CanExecute(), "one valid visible shortcut remains");
+        using var restored = new AssistiveSettingsViewModel(new AppSettings { Assistive = single });
+        model.Configure(restored.Options.CurrentValue);
+        Tap(Dot());
+        check(actions.Last() == MenuAction.Dim && model.State.Value.Mode == AssistiveMode.Idle, "one item executes immediately");
+        settings.Reset.Execute(default);
+        check(settings.Options.CurrentValue.Menus == TouchMenus.Default, "reset menu restores game shortcuts");
         check(GameSuspension.TryFreeze(0, 0) == null, "no suspension without a target");
     }
 

@@ -1,35 +1,31 @@
-using TouchChan.Models;
-using System.Windows.Controls;
+using System.Windows;
 using System.Windows.Media;
-using System.Windows.Shapes;
+using TouchChan.Overlays;
 
 namespace TouchChan.Views;
 
-// The floating button and its settings preview share the same three rings.
-public sealed class TouchGlyph : Viewbox
+/// <summary>The settings preview uses the same artwork as the game overlay.</summary>
+public sealed class TouchGlyph : FrameworkElement
 {
-    public const double Diameter = AssistiveLayout.DotDiameter;
+    public static readonly DependencyProperty LegacyProperty = DependencyProperty.Register(
+        nameof(Legacy), typeof(bool), typeof(TouchGlyph),
+        new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender));
 
-    public TouchGlyph()
+    public bool Legacy
     {
-        Child = new Grid
-        {
-            Width = Diameter,
-            Height = Diameter,
-            Children =
-            {
-                Ring(2, 0x50, 0x23),
-                Ring(3, 0x93, 0x43),
-                Ring(4, 0xFF, 0x68)
-            }
-        };
+        get => (bool)GetValue(LegacyProperty);
+        set => SetValue(LegacyProperty, value);
     }
 
-    private static Ellipse Ring(int margin, byte fill, byte stroke) => new()
+    private readonly BallVisual _ball = new();
+
+    public TouchGlyph() => AddVisualChild(_ball);
+
+    protected override int VisualChildrenCount => 1;
+    protected override Visual GetVisualChild(int index) => index == 0 ? _ball : throw new ArgumentOutOfRangeException(nameof(index));
+    protected override void OnRender(DrawingContext drawingContext)
     {
-        Fill = new SolidColorBrush(Color.FromRgb(fill, fill, fill)),
-        Stroke = new SolidColorBrush(Color.FromRgb(stroke, stroke, stroke)),
-        StrokeThickness = 1,
-        Margin = new(Diameter * margin / 16)
-    };
+        double side = Math.Min(RenderSize.Width, RenderSize.Height);
+        if (side > 0) _ball.Update(new Rect(0, 0, side, side), new(Legacy), 0);
+    }
 }

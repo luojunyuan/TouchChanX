@@ -85,6 +85,45 @@
   <data name="Appearance" xml:space="preserve">
     <value>Appearance</value>
   </data>
+  <data name="NoAction" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="CustomTouch" xml:space="preserve">
+    <value>Customize AssistiveTouch</value>
+  </data>
+  <data name="CustomTouchHint" xml:space="preserve">
+    <value>Menu icons, double tap and idle appearance</value>
+  </data>
+  <data name="DoubleTap" xml:space="preserve">
+    <value>Double tap</value>
+  </data>
+  <data name="DoubleHint" xml:space="preserve">
+    <value>Choose None for instant single taps.</value>
+  </data>
+  <data name="LockPosition" xml:space="preserve">
+    <value>Lock position</value>
+  </data>
+  <data name="ReduceMotion" xml:space="preserve">
+    <value>Reduce motion</value>
+  </data>
+  <data name="IdleOpacity" xml:space="preserve">
+    <value>Idle opacity</value>
+  </data>
+  <data name="TopMenu" xml:space="preserve">
+    <value>Top-level menu</value>
+  </data>
+  <data name="EditMenuHint" xml:space="preserve">
+    <value>Choose an icon to change its action. A single icon runs directly.</value>
+  </data>
+  <data name="AddIcon" xml:space="preserve">
+    <value>Add icon</value>
+  </data>
+  <data name="RemoveIcon" xml:space="preserve">
+    <value>Remove last icon</value>
+  </data>
+  <data name="ResetMenu" xml:space="preserve">
+    <value>Reset menu</value>
+  </data>
   <data name="LegacyDot" xml:space="preserve">
     <value>Classic floating button</value>
   </data>

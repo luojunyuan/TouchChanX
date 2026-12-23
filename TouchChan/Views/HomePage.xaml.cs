@@ -4,6 +4,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 using R3;
+using ToggleSwitch = Avaron.UI.Xaml.Controls.ToggleSwitch;
 using TouchChan.ViewModels;
 
 namespace TouchChan.Views;
@@ -47,6 +48,13 @@ public partial class HomePage : UserControl
 
     private void BindFlyouts(Observable<KeyEventArgs> keys)
     {
+        foreach (var label in new[] { TapLabel, GesturesLabel, BatteryLabel })
+            label.Event().Routed<MouseButtonEventArgs>(MouseLeftButtonUpEvent).Subscribe(_ =>
+            {
+                if (label.Target is ToggleSwitch toggle)
+                    toggle.SetCurrentValue(ToggleSwitch.IsOnProperty, !toggle.IsOn);
+            });
+
         var layer = DismissLayer.Event();
         var outside = layer.Routed<MouseButtonEventArgs>(MouseLeftButtonDownEvent)
             .Where(e => e.OriginalSource == DismissLayer);

@@ -11,7 +11,8 @@ internal static class TestTouch
 {
     private static bool _initialized;
 
-    public static async Task Perform(nint overlay, nint game, Point start, Point? end = null)
+    public static async Task Perform(nint overlay, nint game, Point start, Point? end = null,
+        int holdMs = 70, int steps = 10, Action? afterHold = null)
     {
         if (!OperatingSystem.IsWindowsVersionAtLeast(8)) throw new PlatformNotSupportedException();
         if (PInvoke.WindowFromPoint(start) != overlay || overlay != game && PInvoke.GetForegroundWindow() != game)
@@ -25,11 +26,19 @@ internal static class TestTouch
         Send(point, touching | POINTER_FLAG_DOWN);
         try
         {
-            await Task.Delay(70);
-            if (end is not { } dest) return;
-            for (int i = 1; i <= 10; i++)
+            // Windows cancels synthetic contacts without periodic updates.
+            while (holdMs > 80)
             {
-                point = new(start.X + (dest.X - start.X) * i / 10, start.Y + (dest.Y - start.Y) * i / 10);
+                await Task.Delay(50);
+                Send(point, touching | POINTER_FLAG_UPDATE);
+                holdMs -= 50;
+            }
+            await Task.Delay(holdMs);
+            afterHold?.Invoke();
+            if (end is not { } dest) return;
+            for (int i = 1; i <= steps; i++)
+            {
+                point = new(start.X + (dest.X - start.X) * i / steps, start.Y + (dest.Y - start.Y) * i / steps);
                 Send(point, touching | POINTER_FLAG_UPDATE);
                 await Task.Delay(22);
             }

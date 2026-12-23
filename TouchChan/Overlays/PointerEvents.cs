@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
 using R3;
 using TouchChan.Models;
 using TouchChan.Views;
@@ -15,6 +16,15 @@ internal static class PointerExtensions
 /// <summary>One captured pointer per press. The move and release handlers live only for that contact.</summary>
 internal sealed class PointerEvents(FrameworkElement surface)
 {
+    public Observable<TimeSpan> Frames => Observable.FromEvent<EventHandler, TimeSpan>(
+        emit => (_, e) => emit(((RenderingEventArgs)e).RenderingTime),
+        h => CompositionTarget.Rendering += h, h => CompositionTarget.Rendering -= h).DistinctUntilChanged();
+
+    public Observable<Unit> Enter => surface.Event().Routed<MouseEventArgs>(UIElement.MouseEnterEvent)
+        .Where(e => !PromotedTouch(e)).AsUnitObservable();
+
+    public Observable<MouseEventArgs> Back => Mouse(UIElement.MouseRightButtonUpEvent);
+
     public Observable<PointerFrame> Drags(Func<bool> canStart)
     {
         var finger = Touch(UIElement.TouchDownEvent).Select(e => (InputDevice)e.TouchDevice);

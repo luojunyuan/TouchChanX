@@ -8,6 +8,7 @@
     <ApplicationManifest>..\TouchChan\app.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
+    <None Update="Fixtures\**\*" CopyToOutputDirectory="PreserveNewest" />
     <RuntimeHostConfigurationOption Include="Switch.System.Windows.Input.Stylus.EnablePointerSupport" Value="true" />
     <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.371" PrivateAssets="all" />
     <ProjectReference Include="..\TouchChan\TouchChan.csproj" Aliases="product" />

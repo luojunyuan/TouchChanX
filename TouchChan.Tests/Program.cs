@@ -131,6 +131,8 @@ internal static class Program
             secondary.InitializeComponent();
             return secondary.Run();
         }
+        if (args.Length > 0)
+            CultureInfo.CurrentUICulture = App.InterfaceCulture(new(Environment.GetEnvironmentVariable("TOUCHCHAN_TEST_LANGUAGE") ?? "zh-CN"));
         Logic();
         if (args is not ["--ui" or "--visual" or "--activity" or "--reveal" or "--direct", var folder]) return 0;
         bool visual = args[0] == "--visual";

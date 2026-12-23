@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
+using Avaron.UI.Xaml.Controls;
 using System.Windows.Interop;
 using Windows.Win32.Foundation;
 using Windows.Win32.UI.WindowsAndMessaging;
@@ -91,13 +91,54 @@ internal sealed partial class DesktopTests
                 "return restores same game and overlay");
             var bounds = CheckDotShape(overlay, true);
             Shot((FrameworkElement)overlay.Content, "dot");
-            home.SettingsCommand.Execute(default);
-            await Task.Delay(220);
-            var shape = Find<ToggleButton>(root).Single(b =>
+            await Task.Delay(4700);
+            Check(overlay.Content is AssistiveSurface { Dimmed: true, Animating: false }, "idle fade completes and releases the frame clock");
+            Shot((FrameworkElement)overlay.Content, "dimmed");
+            var owner = new WindowInteropHelper(overlay).Handle;
+            var vm = (MainWindowViewModel)win.DataContext;
+            RaiseFixture(target);
+            Check(TryClient(target, out var client), "client for drag and double tap");
+            var atDot = new Point(client.Left + bounds.Left + bounds.Width / 2, client.Top + bounds.Top + bounds.Height / 2);
+            await TestTouch.Perform(target, target, new Point(client.Left + 36, client.Top + 40));
+            await Task.Delay(250);
+            var original = Region(owner);
+            await TestTouch.Perform(owner, target, atDot, new Point(client.Right + 10, atDot.Y), steps: 16);
+            await Task.Delay(370);
+            Check(!overlay.BlocksGame && !overlay.Animating && Region(owner).Left == original.Left &&
+                  !overlay.AreAnyTouchesCaptured, "drag out of client releases capture and snaps at the crossed edge");
+            bounds = CheckDotShape(overlay, true);
+            atDot = new Point(client.Left + bounds.Left + bounds.Width / 2, client.Top + bounds.Top + bounds.Height / 2);
+            vm.Dot.ReduceMotion.Value = true;
+            vm.Dot.DoubleTap.Value = nameof(MenuPage.Device);
+            await TestTouch.Perform(owner, target, atDot);
+            await Task.Delay(45);
+            await TestTouch.Perform(owner, target, atDot);
+            await Task.Delay(180);
+            Check(overlay.BlocksGame && !overlay.Animating && overlay.MenuCenter(MenuAction.TaskView) != default,
+                "double tap opens Device immediately with reduced motion");
+            Shot((FrameworkElement)overlay.Content, "device");
+            overlay.VolumeChanged(.65);
+            Shot((FrameworkElement)overlay.Content, "volume");
+            await TestTouch.Perform(owner, target, new Point(client.Left + 4, client.Top + 4));
+            await Task.Delay(140);
+            Check(!overlay.BlocksGame && !overlay.Animating, "instant close returns the idle hit region");
+            vm.Dot.ReduceMotion.Value = false;
+            vm.Dot.DoubleTap.Value = "";
+            var right = new System.Windows.Input.MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0,
+                System.Windows.Input.MouseButton.Right) { RoutedEvent = UIElement.MouseRightButtonUpEvent };
+            ((FrameworkElement)overlay.Content).RaiseEvent(right);
+            await Task.Delay(300);
+            var settings = Find<SettingsPage>(root).Single();
+            var customize = (SettingsExpander)settings.FindName("TouchOptions");
+            Check(customize.IsExpanded && win.IsVisible, "right-click dot opens settings directly");
+            customize.IsExpanded = false;
+            ((ScrollViewer)settings.FindName("SettingsList")).ScrollToTop();
+            await Task.Delay(240);
+            var shape = Find<ToggleSwitch>(root).Single(b =>
                 System.Windows.Automation.AutomationProperties.GetName(b) == Strings.LegacyDot);
-            Check(shape.IsChecked == false, "classic style defaults to off");
+            Check(shape.IsOn == false, "classic style defaults to off");
             Shot(root, "appearance");
-            shape.SetCurrentValue(ToggleButton.IsCheckedProperty, true);
+            shape.SetCurrentValue(ToggleSwitch.IsOnProperty, true);
             await Task.Delay(480);
             Shot(root, "appearance-square");
             Shot((FrameworkElement)overlay.Content, "dot-square");
@@ -174,7 +215,7 @@ internal sealed partial class DesktopTests
             Check(app.Windows.OfType<AssistiveWindow>().Count() == 1, "launched by TouchChan");
             var overlay = app.Windows.OfType<AssistiveWindow>().Single();
             CheckDotShape(overlay, false);
-            ((MainWindowViewModel)win.DataContext).LegacyDot.Value = false;
+            ((MainWindowViewModel)win.DataContext).Dot.LegacyDot.Value = false;
             CheckDotShape(overlay, true);
         }
         finally

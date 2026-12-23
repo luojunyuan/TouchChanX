@@ -13,13 +13,15 @@ namespace TouchChan.Services;
 internal sealed class GameWorkspace : IDisposable
 {
     private readonly Dictionary<string, GameSession> _games = [with(StringComparer.OrdinalIgnoreCase)];
+    private readonly Subject<Unit> _customize = new();
+    internal Observable<Unit> Customize => _customize;
     private readonly Subject<Unit> _sessionsChanged = new();
     private readonly Subject<Exception> _inputErrors = new();
     private readonly HudWindow _hud = new();
     private readonly HwndSource _library;
     private readonly DispatcherSynchronizationContext _ui;
     private readonly ReadOnlyReactiveProperty<ToolOptions> _tools;
-    private readonly ReadOnlyReactiveProperty<bool> _legacyDot;
+    private readonly ReadOnlyReactiveProperty<AssistiveOptions> _assistive;
     private readonly ReactiveProperty<DockPosition> _dock;
     private readonly IDisposable _subscriptions;
 
@@ -28,12 +30,12 @@ internal sealed class GameWorkspace : IDisposable
     internal Observable<Exception> InputErrors => _inputErrors;
 
     internal GameWorkspace(HwndSource library, ReadOnlyReactiveProperty<ToolOptions> tools,
-        ReadOnlyReactiveProperty<bool> legacyDot, ReactiveProperty<DockPosition> dock)
+        ReadOnlyReactiveProperty<AssistiveOptions> assistive, ReactiveProperty<DockPosition> dock)
     {
         _library = library;
         _ui = new(library.Dispatcher);
         _tools = tools;
-        _legacyDot = legacyDot;
+        _assistive = assistive;
         _dock = dock;
 
         var running = _sessionsChanged.Select(_ => HasGames).Prepend(false).DistinctUntilChanged();
@@ -54,9 +56,9 @@ internal sealed class GameWorkspace : IDisposable
                     ? Observable.Interval(TimeSpan.FromMilliseconds(200)).ObserveOn(_ui)
                     : Observable.Empty<Unit>())
                 .Switch().Subscribe(_ => Poll()),
-            legacyDot.Skip(1).Subscribe(value =>
+            assistive.Skip(1).Subscribe(value =>
             {
-                foreach (var game in _games.Values) game.SetLegacyDot(value);
+                foreach (var game in _games.Values) game.SetAssistive(value);
             }),
             Observable.Merge(_sessionsChanged, tools.Select(t => t.Battery).DistinctUntilChanged().AsUnitObservable(),
                     library.Event().DisplayChanged.Where(_ => !HasGames && tools.CurrentValue.Battery))
@@ -93,7 +95,8 @@ internal sealed class GameWorkspace : IDisposable
         token.ThrowIfCancellationRequested();
         if (hwnd == 0) return null;
 
-        var session = new GameSession(path, _dock.Value, _legacyDot.CurrentValue, value => _dock.Value = value, RefreshHud);
+        var session = new GameSession(path, _dock.Value, _assistive.CurrentValue, value => _dock.Value = value,
+            RefreshHud, () => _customize.OnNext(Unit.Default));
         try { session.Attach(hwnd); }
         catch
         {
@@ -147,6 +150,7 @@ internal sealed class GameWorkspace : IDisposable
     {
         _subscriptions.Dispose();
         _sessionsChanged.Dispose();
+        _customize.Dispose();
         _inputErrors.Dispose();
         foreach (var game in _games.Values) game.Dispose();
         _games.Clear();

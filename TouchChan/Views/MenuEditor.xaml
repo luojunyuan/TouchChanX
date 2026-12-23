@@ -1,0 +1,59 @@
+<UserControl x:Class="TouchChan.Views.MenuEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TouchChan" xmlns:views="clr-namespace:TouchChan.Views">
+    <StackPanel Margin="16">
+        <TextBlock Text="{x:Static local:Strings.TopMenu}" FontWeight="SemiBold" />
+        <TextBlock Text="{x:Static local:Strings.EditMenuHint}" Style="{StaticResource SecondaryText}" Margin="0,4,0,14" />
+        <Viewbox StretchDirection="DownOnly" MaxWidth="390" MaxHeight="390">
+            <Border Background="#232326" CornerRadius="38">
+                <ItemsControl x:Name="Icons" ItemsSource="{Binding Slots.Value}" Width="390" Height="390">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><Canvas /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemContainerStyle>
+                        <Style TargetType="ContentPresenter">
+                            <Setter Property="Canvas.Left" Value="{Binding Left}" />
+                            <Setter Property="Canvas.Top" Value="{Binding Top}" />
+                        </Style>
+                    </ItemsControl.ItemContainerStyle>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Width="106" Height="96" AutomationProperties.Name="{Binding Label}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="HitArea" Background="Transparent" CornerRadius="14">
+                                            <views:MenuPreview />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="HitArea" Property="Background" Value="#18FFFFFF" />
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="HitArea" Property="Background" Value="#28FFFFFF" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+        </Viewbox>
+        <DockPanel MaxWidth="390" Margin="0,12,0,0">
+            <Button DockPanel.Dock="Left" Content="{x:Static local:Strings.ResetMenu}" Command="{Binding Reset}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Command="{Binding Remove}" ToolTip="{x:Static local:Strings.RemoveIcon}"
+                        AutomationProperties.Name="{x:Static local:Strings.RemoveIcon}">
+                    <TextBlock Style="{StaticResource Symbol}" Text="&#xE738;" />
+                </Button>
+                <TextBlock Width="38" Text="{Binding Slots.Value.Length}" TextAlignment="Center" VerticalAlignment="Center" />
+                <Button Command="{Binding Add}" ToolTip="{x:Static local:Strings.AddIcon}"
+                        AutomationProperties.Name="{x:Static local:Strings.AddIcon}">
+                    <TextBlock Style="{StaticResource Symbol}" Text="&#xE710;" />
+                </Button>
+            </StackPanel>
+        </DockPanel>
+    </StackPanel>
+</UserControl>

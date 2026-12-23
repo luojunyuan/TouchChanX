@@ -17,10 +17,10 @@ internal sealed class GameSession : IDisposable
     private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
     private readonly WINEVENTPROC _location;
     private readonly Action<DockPosition> _save;
-    private readonly Action _refreshHud;
+    private readonly Action _refreshHud, _customize;
     private OverlayWindow? _overlay;
     private DockPosition _anchor;
-    private bool _legacyDot;
+    private AssistiveOptions _assistive;
     private GameCommands? _commands;
     private ReactiveCommand<MenuAction>? _execute;
     private HWND _target;
@@ -29,13 +29,15 @@ internal sealed class GameSession : IDisposable
     private int _missing;
     private bool _disposed, _queued;
 
-    internal GameSession(string path, DockPosition anchor, bool legacyDot, Action<DockPosition> save, Action refreshHud)
+    internal GameSession(string path, DockPosition anchor, AssistiveOptions assistive, Action<DockPosition> save,
+        Action refreshHud, Action customize)
     {
         Path = path;
         _anchor = anchor;
-        _legacyDot = legacyDot;
+        _assistive = assistive;
         _save = save;
         _refreshHud = refreshHud;
+        _customize = customize;
         _location = LocationChanged;
     }
 
@@ -62,10 +64,10 @@ internal sealed class GameSession : IDisposable
         }
     }
 
-    internal void SetLegacyDot(bool value)
+    internal void SetAssistive(AssistiveOptions value)
     {
-        _legacyDot = value;
-        if (_overlay is AssistiveWindow dot) dot.SetLegacyDot(value);
+        _assistive = value;
+        if (_overlay is AssistiveWindow dot) dot.SetAssistive(value);
     }
 
     internal void Attach(nint target)
@@ -74,7 +76,10 @@ internal sealed class GameSession : IDisposable
         _target = new(target);
         _pid = ProcessId(target);
         if (_pid == 0) throw new InvalidOperationException(Strings.NoGameWindow);
-        var commands = _commands = new(target, _refreshHud, OpenLock);
+        var commands = _commands = new(target, _refreshHud, OpenLock, level =>
+        {
+            if (_target == target && _overlay is AssistiveWindow { Destroyed: false } dot) dot.VolumeChanged(level);
+        });
         _execute = new ReactiveCommand<MenuAction>((action, _) =>
             Valid ? commands.ExecuteAsync(action) : ValueTask.CompletedTask, awaitOperation: AwaitOperation.Drop);
         _hook = PInvoke.SetWinEventHook(PInvoke.EVENT_OBJECT_LOCATIONCHANGE, PInvoke.EVENT_OBJECT_LOCATIONCHANGE,
@@ -86,7 +91,7 @@ internal sealed class GameSession : IDisposable
     private void ShowDot()
     {
         if (_execute == null) return;
-        _overlay = new AssistiveWindow(_target, _anchor, _legacyDot, SaveDock, _execute.Execute);
+        _overlay = new AssistiveWindow(_target, _anchor, _assistive, SaveDock, _execute.Execute, _customize);
         Position();
     }
 

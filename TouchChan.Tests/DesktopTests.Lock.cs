@@ -110,10 +110,9 @@ internal sealed partial class DesktopTests
 
         async Task Choose(MenuTarget target)
         {
-            var item = Find<Border>(dot).Single(x => Equals(x.Tag, target) && x.IsVisible && x.IsHitTestVisible);
-            var center = item.PointToScreen(new(item.ActualWidth / 2, item.ActualHeight / 2));
+            var center = dot.PointToScreen(dot.MenuCenter(target));
             await TestTouch.Perform(assist, game, new Point((int)center.X, (int)center.Y));
-            await Task.Delay(350);
+            await Task.Delay(500);
         }
 
         await Choose(MenuPage.Game);

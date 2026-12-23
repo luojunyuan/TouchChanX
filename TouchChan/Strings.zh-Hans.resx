@@ -85,6 +85,45 @@
   <data name="Appearance" xml:space="preserve">
     <value>外观</value>
   </data>
+  <data name="NoAction" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="CustomTouch" xml:space="preserve">
+    <value>自定义辅助触控</value>
+  </data>
+  <data name="CustomTouchHint" xml:space="preserve">
+    <value>菜单图标、轻点两下和闲置时的外观</value>
+  </data>
+  <data name="DoubleTap" xml:space="preserve">
+    <value>轻点两下</value>
+  </data>
+  <data name="DoubleHint" xml:space="preserve">
+    <value>选择“无”时，轻点一次立即响应。</value>
+  </data>
+  <data name="LockPosition" xml:space="preserve">
+    <value>锁定小白点位置</value>
+  </data>
+  <data name="ReduceMotion" xml:space="preserve">
+    <value>减少动态效果</value>
+  </data>
+  <data name="IdleOpacity" xml:space="preserve">
+    <value>闲置时不透明度</value>
+  </data>
+  <data name="TopMenu" xml:space="preserve">
+    <value>顶层菜单</value>
+  </data>
+  <data name="EditMenuHint" xml:space="preserve">
+    <value>点按图标更换操作。只保留一个图标时，轻点小白点会直接执行。</value>
+  </data>
+  <data name="AddIcon" xml:space="preserve">
+    <value>增加图标</value>
+  </data>
+  <data name="RemoveIcon" xml:space="preserve">
+    <value>移除最后一个图标</value>
+  </data>
+  <data name="ResetMenu" xml:space="preserve">
+    <value>还原菜单</value>
+  </data>
   <data name="LegacyDot" xml:space="preserve">
     <value>旧样式小圆点</value>
   </data>

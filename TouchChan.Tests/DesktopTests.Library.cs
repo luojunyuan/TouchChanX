@@ -115,6 +115,19 @@ internal sealed partial class DesktopTests
         Check(Find<ListBoxItem>(main).First().RenderSize == size, "narrow library wraps square tiles");
         var tools = (Border)page.FindName("ToolsPanel");
         var toolsButton = (Button)page.FindName("ToolsButton");
+        var switches = Find<Avaron.UI.Xaml.Controls.ToggleSwitch>(tools).ToArray();
+        var badge = Find<Avaron.UI.Xaml.Controls.InfoBadge>(toolsButton).Single();
+        var tapLabel = (Label)page.FindName("TapLabel");
+        void ClickLabel() => tapLabel.RaiseEvent(new WpfInput.MouseButtonEventArgs(WpfInput.Mouse.PrimaryDevice, 0, WpfInput.MouseButton.Left)
+            { RoutedEvent = UIElement.MouseLeftButtonUpEvent });
+        ClickLabel();
+        Check(!vm.Home.Tap.Value && badge.Value == 2, "tool description toggles its switch");
+        ClickLabel();
+        Check(switches.Length == 3 && switches.All(toggle => toggle.IsOn) && badge.Value == 3, "Avaron tool switches and badge");
+        foreach (var toggle in switches) toggle.SetCurrentValue(Avaron.UI.Xaml.Controls.ToggleSwitch.IsOnProperty, false);
+        Check(badge.Visibility == Visibility.Collapsed, "empty badge collapses");
+        foreach (var toggle in switches) toggle.SetCurrentValue(Avaron.UI.Xaml.Controls.ToggleSwitch.IsOnProperty, true);
+        Check(badge.Value == 3 && badge.IsVisible, "badge follows live tool changes");
         Check(tools.IsVisible && !toolsButton.IsHitTestVisible, "tools panel owns pointer input");
         Press(Find<Button>(tools).First(x => Equals(AutomationProperties.GetName(x), Strings.Done)));
         Check(!tools.IsVisible && toolsButton.IsHitTestVisible, "close button dismisses the tools panel");
@@ -128,6 +141,7 @@ internal sealed partial class DesktopTests
         Check(!layer.IsVisible && toolsButton.IsHitTestVisible, "outside press restores library input");
         if (visual)
         {
+            MeasureAssistiveUpdates();
             vm.Home.SettingsCommand.Execute(default); await Task.Delay(180);
             Shot(main, "smallsettings");
             await About(main, back, small: true);
@@ -156,8 +170,28 @@ internal sealed partial class DesktopTests
         var list = (ScrollViewer)settings.FindName("SettingsList");
         var card = (SettingsCard)settings.FindName("AboutCard");
         var link = (Button)settings.FindName("SettingsLink");
-        var advanced = Find<SettingsExpander>(list).Single();
+        var advanced = (SettingsExpander)settings.FindName("LauncherOptions");
         var expanded = advanced.IsExpanded;
+        if (!small)
+        {
+            var options = (SettingsExpander)settings.FindName("TouchOptions");
+            options.IsExpanded = true;
+            await Task.Delay(260);
+            list.ScrollToBottom();
+            await Task.Delay(220);
+            var editor = Find<MenuEditor>(options).Single();
+            var buttons = Find<MenuPreview>(editor).ToArray();
+            Check(buttons.Length == 6 && buttons.All(b => b.DataContext is MenuSlot && b.IsVisible),
+                "editor uses live menu items");
+            Shot(main, "menu-editor");
+            model.Dot.Add.Execute(default);
+            await Task.Delay(60);
+            Check(Find<MenuPreview>(editor).Count() == 7, "add icon updates editor");
+            model.Dot.Reset.Execute(default);
+            options.IsExpanded = false;
+            list.ScrollToTop();
+            await Task.Delay(250);
+        }
         if (small)
         {
             list.ScrollToBottom();

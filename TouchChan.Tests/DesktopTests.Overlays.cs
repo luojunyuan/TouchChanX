@@ -24,9 +24,9 @@ internal sealed partial class DesktopTests
             RaiseFixture(hwnd);
             await Task.Delay(160);
             TryClient(hwnd, out var baseClient);
-            Check(WindowFromPoint(new(baseClient.Left + 36, baseClient.Top + 40)) == hwnd, "fixture visible for the baseline sample");
+            Check(WindowFromPoint(new(baseClient.Left + 5, baseClient.Top + 6)) == hwnd, "fixture visible for the baseline sample");
             var testDc = GetDC(default);
-            var before = GetPixel(testDc, baseClient.Left + 36, baseClient.Top + 40).Value;
+            var before = GetPixel(testDc, baseClient.Left + 5, baseClient.Top + 6).Value;
             Console.WriteLine($"Initial pixel 0x{before:X}");
             ReleaseDC(default, testDc);
             win.Show();
@@ -78,27 +78,28 @@ internal sealed partial class DesktopTests
                 Console.WriteLine($"Focus {GetForegroundWindow()} vs {hwnd}, receiver {WindowFromPoint(pt)}");
                 Check(HitGame(hwnd, pt) && !HitGame(hwnd, atDot), "only the foreground game receives gestures");
                 await TestTouch.Perform(assist, hwnd, atDot);
-                await Task.Delay(440);
-                Check(dot.BlocksGame, "Windows touch opens menu");
+                await Task.Delay(750);
+                Check(dot.BlocksGame && !dot.Animating, "Windows touch opens menu and stops rendering");
                 Shot((FrameworkElement)dot.Content, "menu");
                 Check(dot.BlocksGame && WindowFromPoint(pt) == assist && !HitGame(hwnd, pt), "menu expanded to client");
+                var outside = new Point(client.Left + 5, client.Top + 6);
                 var screen = GetDC(default);
-                var pane = GetPixel(screen, pt.X, pt.Y).Value;
+                var pane = GetPixel(screen, outside.X, outside.Y).Value;
                 ReleaseDC(default, screen);
+                Console.WriteLine($"Outside menu {outside}, sample 0x{pane:X}, expected 0x{before:X}");
                 Check(before == pane, "interactive glass transparency");
                 Point MenuPoint(MenuTarget action)
                 {
-                    var target = Find<Border>(dot).Single(x => Equals(x.Tag, action) && x.IsVisible && x.IsHitTestVisible);
-                    var center = target.PointToScreen(new(target.ActualWidth / 2, target.ActualHeight / 2));
+                    var center = dot.PointToScreen(dot.MenuCenter(action));
                     return new Point((int)center.X, (int)center.Y);
                 }
                 async Task ClickMenu(MenuTarget action)
                 {
                     await TestTouch.Perform(assist, hwnd, MenuPoint(action));
-                    await Task.Delay(225);
+                    await Task.Delay(action is MenuPage ? 690 : 225);
                 }
                 await TestTouch.Perform(assist, hwnd, MenuPoint(MenuPage.Device), MenuPoint(MenuPage.Game));
-                await Task.Delay(300);
+                await Task.Delay(690);
                 Check(MenuPoint(MenuPage.Move) != default, "slide from Device and release on Game");
                 Shot((FrameworkElement)dot.Content, "submenu");
                 await ClickMenu(MenuPage.Move);
@@ -106,7 +107,7 @@ internal sealed partial class DesktopTests
                 await ClickMenu(MenuPage.Game);
                 await ClickMenu(MenuAction.Dim);
                 var shadeDc = GetDC(default);
-                var shaded = GetPixel(shadeDc, pt.X, pt.Y).Value;
+                var shaded = GetPixel(shadeDc, outside.X, outside.Y).Value;
                 ReleaseDC(default, shadeDc);
                 Check(shaded > 0 && shaded < pixel, "game dimming");
                 await ClickMenu(MenuAction.Brighten);
@@ -124,21 +125,29 @@ internal sealed partial class DesktopTests
                 finally { ReleaseDC(default, restoredDc); }
                 await TestTouch.Perform(assist, hwnd, atDot);
                 await Task.Delay(400);
-                await TestTouch.Perform(assist, hwnd, pt);
+                await TestTouch.Perform(assist, hwnd, new Point(client.Left + 4, client.Top + 4));
                 await Task.Delay(430);
                 Check(!dot.BlocksGame && WindowFromPoint(pt) == hwnd, "menu dismiss and reclip");
                 CheckDotShape(dot, true);
-                var dragging = TestTouch.Perform(assist, hwnd, atDot, new Point(client.Left + 122, client.Top + 200));
-                await Task.Delay(170);
+                var modifiers = System.Windows.Input.Keyboard.Modifiers;
+                var dragging = TestTouch.Perform(assist, hwnd, atDot, new Point(client.Left + 122, client.Top + 200),
+                    holdMs: 550, afterHold: () =>
+                    {
+                        Check(System.Windows.Input.Keyboard.Modifiers == modifiers && Region(assist) == dotRect,
+                            "a stationary press keeps the dot clipped and leaves modifiers unchanged");
+                    });
+                await Task.Delay(650);
                 Check(dot.BlocksGame && WindowFromPoint(pt) == assist, "dragging");
                 await dragging;
                 await Task.Delay(380);
-                Check(Region(assist).Left <= 2 && !dot.BlocksGame, "snap to left");
+                double scale = System.Windows.Media.VisualTreeHelper.GetDpi(dot).DpiScaleX;
+                Check(Math.Abs(Region(assist).Left - 9 * scale) <= 2 && !dot.BlocksGame, "snap to left");
                 var left = Region(assist);
-                var from = new Point(client.Left + left.Width / 2, client.Top + left.Top + left.Height / 2);
-                await TestTouch.Perform(assist, hwnd, from, new Point(client.Left + client.Width / 2, client.Top + 30));
+                var from = new Point(client.Left + left.Left + left.Width / 2, client.Top + left.Top + left.Height / 2);
+                await TestTouch.Perform(assist, hwnd, from, new Point(client.Left + client.Width / 2, client.Top + 30), steps: 24);
                 await Task.Delay(380);
-                Check(!dot.BlocksGame && Region(assist).Top <= 2 && Region(assist).Left > 0, "Windows touch drag snaps to top");
+                Console.WriteLine($"Docked at {Region(assist)}, client {client}, scale {scale}");
+                Check(!dot.BlocksGame && Math.Abs(Region(assist).Top - 10 * scale) <= 2 && Region(assist).Left > 0, "Windows touch drag snaps to top");
             }
             finally { if (Environment.GetEnvironmentVariable("TOUCHCHAN_TEST_MOUSE") == "1") SetCursorPos(old.X, old.Y); }
             var battery = Find<BatteryPanel>(hud).Single();

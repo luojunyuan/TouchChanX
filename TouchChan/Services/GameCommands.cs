@@ -11,7 +11,7 @@ using static Windows.Win32.UI.WindowsAndMessaging.SET_WINDOW_POS_FLAGS;
 namespace TouchChan.Services;
 
 /// <summary>Commands belong to one game HWND. A recreated window has its own restore rectangle.</summary>
-internal sealed class GameCommands(nint game, Action refresh, Action lockGame)
+internal sealed class GameCommands(nint game, Action refresh, Action lockGame, Action<double> volumeChanged)
 {
     private const SET_WINDOW_POS_FLAGS KeepZOrderAndFocus = SWP_ASYNCWINDOWPOS | SWP_NOZORDER | SWP_NOACTIVATE;
     private readonly HWND _window = new(game);
@@ -23,6 +23,16 @@ internal sealed class GameCommands(nint game, Action refresh, Action lockGame)
     {
         if (PInvoke.GetForegroundWindow() != _window) Activate(game);
         if (PInvoke.GetForegroundWindow() != _window) return;
+
+        if (action is MenuAction.VolumeDown or MenuAction.VolumeUp)
+        {
+            if (await Task.Run(() => EndpointVolume.Step(action)) is { } level)
+            {
+                volumeChanged(level);
+                return;
+            }
+            if (PInvoke.GetForegroundWindow() != _window) return;
+        }
 
         var keys = Shortcut(action);
         if (keys.Length > 0)

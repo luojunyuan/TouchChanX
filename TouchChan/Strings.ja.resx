@@ -85,6 +85,45 @@
   <data name="Appearance" xml:space="preserve">
     <value>外観</value>
   </data>
+  <data name="NoAction" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="CustomTouch" xml:space="preserve">
+    <value>アシスティブタッチのカスタマイズ</value>
+  </data>
+  <data name="CustomTouchHint" xml:space="preserve">
+    <value>メニュー、ダブルタップ、待機中の表示</value>
+  </data>
+  <data name="DoubleTap" xml:space="preserve">
+    <value>ダブルタップ</value>
+  </data>
+  <data name="DoubleHint" xml:space="preserve">
+    <value>「なし」を選ぶとシングルタップがすぐに反応します。</value>
+  </data>
+  <data name="LockPosition" xml:space="preserve">
+    <value>位置を固定</value>
+  </data>
+  <data name="ReduceMotion" xml:space="preserve">
+    <value>視差効果を減らす</value>
+  </data>
+  <data name="IdleOpacity" xml:space="preserve">
+    <value>待機中の不透明度</value>
+  </data>
+  <data name="TopMenu" xml:space="preserve">
+    <value>最上位メニュー</value>
+  </data>
+  <data name="EditMenuHint" xml:space="preserve">
+    <value>アイコンを選んで機能を変更します。1 つだけの場合は直接実行します。</value>
+  </data>
+  <data name="AddIcon" xml:space="preserve">
+    <value>アイコンを追加</value>
+  </data>
+  <data name="RemoveIcon" xml:space="preserve">
+    <value>最後のアイコンを削除</value>
+  </data>
+  <data name="ResetMenu" xml:space="preserve">
+    <value>メニューをリセット</value>
+  </data>
   <data name="LegacyDot" xml:space="preserve">
     <value>従来のフローティングボタン</value>
   </data>

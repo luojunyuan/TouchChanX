@@ -12,11 +12,23 @@ public partial class SettingsPage : UserControl
     public SettingsPage()
     {
         InitializeComponent();
-        this.Event().DataContextChanged
+        var contexts = this.Event().DataContextChanged;
+        contexts
             .Select(context => context is SettingsPageViewModel settings
                 ? settings.IsAboutOpen : Observable.Empty<bool>())
             .Switch()
             .Subscribe(ShowPage);
+
+        contexts.Select(context => context is SettingsPageViewModel model
+                ? model.ShowDotSettings.Where(show => show).Select(_ => model)
+                : Observable.Empty<SettingsPageViewModel>())
+            .Switch().Subscribe(model =>
+            {
+                model.ShowDotSettings.Value = false;
+                TouchOptions.IsExpanded = true;
+                Dispatcher.BeginInvoke(() => TouchOptions.BringIntoView(new Rect(0, 0, 1, 240)),
+                    System.Windows.Threading.DispatcherPriority.Loaded);
+            });
     }
 
     private void ShowPage(bool about)

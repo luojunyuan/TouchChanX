@@ -72,3 +72,15 @@ DWM_SYSTEMBACKDROP_TYPE
 DWM_WINDOW_CORNER_PREFERENCE
 DWMWA_COLOR_NONE
 STYLESTRUCT
+IMMDeviceEnumerator
+MMDeviceEnumerator
+IAudioEndpointVolume
+GetDC
+ReleaseDC
+CreateCompatibleDC
+CreateDIBSection
+SelectObject
+DeleteDC
+StretchBlt
+SetStretchBltMode
+GdiFlush
